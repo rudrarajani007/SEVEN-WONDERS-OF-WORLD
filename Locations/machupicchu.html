@@ -1,0 +1,397 @@
+<html>
+    <head>
+	<style>
+/* 1. FONT & BASE STYLES */
+/* Playfair Display for dramatic titles, Montserrat for clean body text */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap');
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: #222;
+    background-color: #f7f9f7; /* Very light green/stone background */
+    margin: 0;
+    padding-top: 60px; 
+}
+
+/* 2. HEADER AND NAVIGATION ELEMENTS */
+.logo { 
+    position: absolute;
+    top: 25px;
+    left: 4%;
+    z-index: 10;
+    color: #fff; 
+    text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.9);
+    font-size: 14px;
+}
+.logo h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 2px;
+}
+.home a { 
+    position: absolute;
+    top: 20px;
+    right: 4%;
+    z-index: 10;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #222;
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    text-transform: uppercase;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: background-color 0.3s, color 0.3s;
+}
+.home a:hover {
+    background-color: #4CAF50; /* Forest Green Accent */
+    color: white;
+}
+
+/* 3. SLIDER AND MAIN TITLE OVERLAY */
+.container {
+    position: relative; 
+    width: 100%;
+    margin-bottom: 50px;
+}
+.container iframe {
+    display: block;
+    width: 100%;
+    height: 80vh; 
+    min-height: 450px;
+    border: none;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+}
+.text-block { 
+    position: absolute;
+    top: 75%; 
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: 1000px;
+    
+    /* Dark Stone Overlay with Green Tint */
+    background-color: rgba(54, 69, 79, 0.7); /* Charcoal/Stone Gray */
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    
+    color: white;
+    padding: 30px 40px;
+    border-radius: 12px;
+    border-left: 5px solid #4CAF50; /* Green accent on the side */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+.text-block h3 {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-top: 0;
+    color: #EEDD82; /* Light Gold/Tan Accent */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+.text-block p {
+    font-size: 17px;
+    line-height: 1.7;
+    text-align: center;
+    font-weight: 300;
+    margin-bottom: 0;
+}
+
+/* 4. MAIN LAYOUT: TWO COLUMN STRUCTURE (Flexbox) */
+.main-content-wrapper {
+    display: flex;
+    width: 92%;
+    max-width: 1300px;
+    margin: -30px auto 50px;
+    padding: 20px 0;
+    gap: 30px; 
+}
+
+/* Sidebar Columns (Map and Info) */
+.sidebar {
+    width: 30%;
+    min-width: 280px;
+    padding: 10px 0;
+    position: sticky;
+    top: 80px; 
+    align-self: flex-start;
+}
+
+.mapblock, .infoblock { 
+    position: static; 
+    background-color: #fff;
+    color: #333;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+.infoblock {
+    border-top: 5px solid #4CAF50; /* Green Accent */
+}
+.mapblock {
+    border-top: 5px solid #EEDD82; /* Gold Accent */
+}
+
+
+.mapblock h2, .infoblock h1 {
+    font-family: 'Playfair Display', serif;
+    color: #4CAF50; /* Green for Titles */
+    font-size: 24px;
+    text-align: center;
+    border-bottom: 2px solid #36454F; /* Stone gray line separator */
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+.mapblock iframe {
+    display: block;
+    width: 100%;
+    height: 300px;
+    border-radius: 5px;
+}
+.infoblock a {
+    color: #555;
+    display: block;
+    padding: 8px 0;
+    margin: 5px 0;
+    border-radius: 4px;
+    text-decoration: none;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+.infoblock a:hover {
+    color: #36454F;
+    background-color: #e6f9e6; /* Light green hover */
+    border-color: #4CAF50;
+}
+.infoblock h1.travel-title {
+    color: #222;
+    font-size: 20px;
+    margin-top: 25px;
+}
+
+
+/* 5. MAIN CONTENT BLOCK (Article Text) */
+.text-block1 { 
+    width: 70%; 
+    min-width: 300px;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.text-block1 h2 {
+    font-family: 'Playfair Display', serif;
+    color: #4CAF50; /* Green for Section Titles */
+    border-left: 5px solid #36454F; /* Stone accent bar */
+    padding-left: 15px;
+    margin-top: 40px;
+    margin-bottom: 15px;
+    font-weight: 700;
+    font-size: 28px;
+}
+.text-block1 h2:first-child {
+    margin-top: 0;
+}
+.text-block1 p {
+    line-height: 1.8;
+    text-align: justify;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+/* 6. FACT TABLE STYLING */
+table {
+    width: 100%;
+    margin: 30px 0;
+    border-collapse: collapse;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+th {
+    text-align: left;
+    background-color: #36454F; /* Stone Gray Header */
+    color: #EEDD82; /* Gold/Tan Text */
+    font-weight: 700;
+    padding: 12px 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    background-color: #f9f9f9;
+}
+tr:nth-child(even) td {
+    background-color: #f3f3f3; 
+}
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* 7. TICKETING/BUDGET SECTION */
+.budget-section, .ticketing-section {
+    padding: 25px;
+    background: #f0f0f0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+.budget-section h2, .ticketing-section h2 {
+    font-family: 'Playfair Display', serif;
+    color: #4CAF50;
+    font-size: 24px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+.budget-section a, .ticketing-section a {
+    display: block;
+    text-align: center;
+    color: #36454F;
+    font-weight: 700;
+    padding: 8px 0;
+    text-transform: uppercase;
+    text-decoration: underline;
+}
+.budget-section a:hover, .ticketing-section a:hover {
+    color: #4CAF50;
+}
+
+
+/* 8. NEXT/PREVIOUS NAVIGATION BUTTONS */
+.nav-buttons {
+    text-align: right;
+    padding: 0 4% 50px;
+}
+.next {
+    background-color: #4CAF50; /* Green button */
+    color: white;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s;
+    letter-spacing: 1px;
+    font-size: 16px;
+}
+.next:hover {
+    background-color: #36454F;
+    color: white;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.7);
+}
+
+/* 9. MEDIA QUERY (RESPONSIVENESS) */
+@media (max-width: 992px) {
+    .main-content-wrapper {
+        flex-direction: column; 
+        margin-top: 20px;
+    }
+    .text-block1 {
+        order: 1; 
+        width: auto;
+        margin-bottom: 30px;
+    }
+    .sidebar {
+        order: 2;
+        width: 100%;
+        position: static; 
+    }
+    .text-block {
+        width: 90%;
+    }
+    .text-block h3 {
+        font-size: 30px;
+    }
+}
+	</style>
+		</head>
+
+    
+    <body>
+	<div class="logo"><h1>7 W TOURISM</h1></div>
+<div class="container">
+    <iframe src="Slider Images\machupicchusliderimage.html" title="Machu Picchu Image Slider"></iframe>
+    
+    <div class="home"><a href="..\index.html">HOME</a></div>
+    
+    <div class="text-block">
+        <h3>MACHU PICCHU: THE LOST CITY</h3>
+        <p>Machu Picchu is the site of an ancient Inca city, high in the Andes of Peru. Located at 2,430m (8,000 ft), this UNESCO World Heritage site is often referred to as "The Lost City of the Incas".</p>
+    </div>
+
+</div>
+
+<div class="main-content-wrapper">
+
+    <div class="sidebar">
+        
+        <div class="infoblock">
+            <h1>More Information</h1>
+            <p><a href="https://www.machupicchu.gob.pe/" target="_blank">Official Website</a><br>
+            <a href="https://en.wikipedia.org/wiki/Machu_Picchu" target="_blank">Wikipedia</a><br></p>
+            
+            <h1 class="travel-title">TRAVELLING & HOTELS</h1>
+            <p>
+            <a href="https://www.booking.com/city/pe/machupicchu.html" target="_blank">Book on Booking.com</a><br>
+            <a href="https://www.tripadvisor.in/Hotels-g294318-Machu_Picchu_Sacred_Valley_Cusco_Region-Hotels.html" target="_blank">Trip Advisor Hotels</a><br>
+            <a href="https://www.expedia.co.in/Machu-Picchu-Hotels.d178042.Travel-Guide-Hotels" target="_blank">Expedia</a><br>
+            <a href="https://in.hotels.com/de1641375/hotels-in-machu-picchu-peru/" target="_blank">Hotels.com</a>
+            </p>
+        </div>
+
+        <div class="mapblock">
+            <h2>MAP LOCATION</h2>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3884.988242868352!2d-72.54715158596177!3d-13.163141190730396!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x916d9a5f89555555%3A0x3a10370ea4a01a27!2sMachu%20Picchu!5e0!3m2!1sen!2sin!4v1627817882472!5m2!1sen!2sin" 
+            style="border:0;" allowfullscreen="" loading="lazy" title="Map Location of Machu Picchu"></iframe>
+        </div>
+    </div> <div class="text-block1">
+        
+        <h2>Introduction</h2>
+        <p>Machu Picchu, also spelled Machupijchu, site of ancient Inca ruins located about 50 miles (80 km) northwest of Cuzco, Peru, in the Cordillera de Vilcabamba of the Andes Mountains. It is perched above the Urubamba River valley in a narrow saddle between two sharp peaks - Machu Picchu ("Old Peak') and Huayna Picchu ("New Peak") - at an elevation of 7,710 feet (2,350 metres). One of the few major pre-Columbian ruins found nearly intact, Machu Picchu was designated a UNESCO World Heritage site in 1983.</p>
+
+        <h2>History</h2>
+        <p>These remarkable ruins became known to the scientific world in 1911, after the American archaeologist Hiram Bingham was led to the site by locals. Perched dramatically 1000 feet above the Urubamba river, Machu Picchu is a UNESCO World Heritage site. It is also the end point of the most popular hikes in South America, the Inca Trail.</p>
+        <p>The story of Machu Picchu is quite a remarkable one; it is still unknown exactly what the site was in terms of its place in Inca life. Current researchers tend to believe that Machu Picchu was a country resort for elite Incas. At any given time, there were no more than 750 people living at Machu Picchu, with far fewer than that during the rainy season. The Incas started building it around 1430AD, but it was abandoned as an official site for the Inca rulers a hundred years later at the time of the Spanish conquest of the Inca Empire.</p>
+        <p>Machu Picchu was declared a Peruvian Historical Sanctuary in 1981 and a UNESCO World Heritage Site in 1983. Since it was not plundered by the Spanish when they conquered the Incas, it is especially important as a cultural site and is considered a sacred place.</p>
+        
+        <h2>Construction</h2>
+        <p>Machu Picchu was built in the classical Inca style, with polished dry-stone walls. Its primary buildings are the Intihuatana, the Temple of the Sun, and the Room of the Three Windows. These are located in what is known by archaeologists as the Sacred District of Machu Picchu. In September 2007, Peru and Yale University reached an agreement regarding the return of artefacts which Hiram Bingham had removed from Machu Picchu in the early twentieth century.</p>
+        
+        <table>
+			<tbody>
+                <tr><th>Location</th><td>Cuzco region, Peru</td></tr>
+                <tr><th>Founded</th><td>c. 1450</td></tr>
+                <tr><th>Description</th><td>15th-century Inca citadel</td></tr>
+                <tr><th>Height</th><td>2,430 meters (7,970 ft)</td></tr>
+                <tr><th>Significance</th><td>One of the Seven Wonders of the World</td></tr>
+			</tbody>
+		</table>
+		
+        <div class="budget-section">
+            <h2>Overview of Visit Budget</h2>
+            <a href="https://www.budgetyourtrip.com/peru/machu-picchu" target="_blank">Click here for Budget Estimates</a>
+        </div>
+        
+        <div class="ticketing-section">
+            <h2>Ticketing and Visit</h2>
+            <a href="https://www.ticketmachupicchu.com/" target="_blank">Official Ticketing Website</a>
+        </div>
+						
+    </div> </div> <div class="nav-buttons">
+    <a href="colessum.html" class="next">Next Location → </a>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+</body>
+</html>

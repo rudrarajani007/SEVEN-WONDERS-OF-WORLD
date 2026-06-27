@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact Us – Seven Wonders</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap');
+
+body{
+    margin:0;
+    background:linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)),
+               url("images/mainpage.jpg") center/cover no-repeat fixed;
+    font-family:'Montserrat',sans-serif;
+    color:white;
+}
+
+/* HOME BUTTON */
+.home-btn{
+    position:fixed;
+    top:20px;
+    left:20px;
+    background:#FFD700;
+    color:black;
+    padding:10px 20px;
+    text-decoration:none;
+    border-radius:25px;
+    font-weight:600;
+}
+
+/* CONTAINER */
+.container{
+    max-width:1100px;
+    margin:100px auto 50px;
+    padding:20px;
+}
+
+/* TITLE */
+.container h1{
+    text-align:center;
+    font-family:'Playfair Display',serif;
+    font-size:42px;
+    margin-bottom:50px;
+    color:#FFD700;
+}
+
+/* CARDS */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(15px);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(0,0,0,0.6);
+}
+
+.card h2{
+    font-family:'Playfair Display',serif;
+    color:#FFD700;
+}
+
+.card p{
+    margin:10px 0;
+    font-size:15px;
+}
+
+/* QUOTE */
+.quote{
+    margin-top:20px;
+    font-style:italic;
+    color:#f1f1f1;
+    border-left:4px solid #FFD700;
+    padding-left:15px;
+}
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="home-btn">Home</a>
+
+<div class="container">
+    <h1>Contact & Project Owners</h1>
+
+    <div class="cards">
+
+        <!-- OWNER 1 -->
+        <div class="card">
+            <h2>Owner 1</h2>
+            <p><b>Name:</b> Avadh Raval</p>
+            <p><b>Roll No:</b> MCA063</p>
+            <p><b>Email:</b> vadhmarch@gmail.com</p>
+            <p><b>Contact:</b> +91 9XXXXXX35</p>
+            <div class="quote">
+                ““मैं एक किताब सा हूँ, हर पन्ना कुछ कहता है,<br>
+                 और मैं एक सफ़र सा हूँ, जो साथ चलो तो अपना लगता है।”<br><b><i>~Avadh Raval</i></b>
+            </div>
+        </div>
+
+        <!-- OWNER 2 -->
+        <div class="card">
+            <h2>Owner 2</h2>
+            <p><b>Name:</b> Rudra Rajani</p>
+            <p><b>Roll No:</b> MCA061</p>
+            <p><b>Email:</b> rudra@email.com</p>
+            <p><b>Contact:</b> +91 70XXXXXX13</p>
+            <div class="quote">
+                ““मुझे पढ़ोगे तो समझ जाओगे,<br>
+                 मेरे साथ चलोगे तो भूल नहीं पाओगे।””<br><b><i>~Avadh Raval</i></b>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

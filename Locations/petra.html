@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html>
+    <head>
+	<style>
+/* 1. FONT & BASE STYLES */
+/* Playfair Display for dramatic titles, Montserrat for clean body text */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap');
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: #222;
+    background-color: #f5f5f5; /* Light, dusty background */
+    margin: 0;
+    padding-top: 60px; 
+}
+
+/* 2. HEADER AND NAVIGATION ELEMENTS */
+.logo { 
+    position: absolute;
+    top: 25px;
+    left: 4%;
+    z-index: 10;
+    color: #fff; 
+    text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.9);
+    font-size: 14px;
+}
+.logo h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 2px;
+}
+.home a { 
+    position: absolute;
+    top: 20px;
+    right: 4%;
+    z-index: 10;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #222;
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    text-transform: uppercase;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: background-color 0.3s, color 0.3s;
+}
+.home a:hover {
+    background-color: #a52a2a; /* Terracotta Red Accent */
+    color: white;
+}
+
+/* 3. SLIDER AND MAIN TITLE OVERLAY */
+.container {
+    position: relative; 
+    width: 100%;
+    margin-bottom: 50px;
+}
+.container iframe {
+    display: block;
+    width: 100%;
+    height: 80vh; 
+    min-height: 450px;
+    border: none;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+}
+.text-block { 
+    position: absolute;
+    top: 75%; 
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: 1000px;
+    
+    /* Deep Shadow Look */
+    background-color: rgba(50, 50, 50, 0.7); /* Darker overlay */
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    
+    color: white;
+    padding: 30px 40px;
+    border-radius: 12px;
+    border-left: 5px solid #e0a800; /* Gold accent on the side */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+}
+.text-block h3 {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-top: 0;
+    color: #e0a800; /* Warm Gold Accent */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+.text-block p {
+    font-size: 17px;
+    line-height: 1.7;
+    text-align: center;
+    font-weight: 300;
+    margin-bottom: 0;
+}
+
+/* 4. MAIN LAYOUT: TWO COLUMN STRUCTURE (Flexbox) */
+.main-content-wrapper {
+    display: flex;
+    width: 92%;
+    max-width: 1300px;
+    margin: -30px auto 50px;
+    padding: 20px 0;
+    gap: 30px; /* Space between flex items */
+}
+
+/* Sidebar Columns (Map and Info) */
+.sidebar {
+    width: 30%;
+    min-width: 280px;
+    padding: 10px 0;
+    position: sticky;
+    top: 80px; 
+    align-self: flex-start;
+}
+
+.mapblock, .infoblock { 
+    position: static; 
+    background-color: #fff;
+    color: #333;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+.infoblock {
+    border-top: 5px solid #a52a2a; /* Terracotta Red Accent */
+}
+.mapblock {
+    border-top: 5px solid #e0a800; /* Gold Accent */
+}
+
+
+.mapblock h2, .infoblock h1 {
+    font-family: 'Playfair Display', serif;
+    color: #a52a2a; /* Terracotta Red for Titles */
+    font-size: 24px;
+    text-align: center;
+    border-bottom: 2px solid #e0a800; /* Gold line separator */
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+.mapblock iframe {
+    display: block;
+    width: 100%;
+    height: 300px;
+    border-radius: 5px;
+}
+.infoblock a {
+    color: #555;
+    display: block;
+    padding: 8px 0;
+    margin: 5px 0;
+    border-radius: 4px;
+    text-decoration: none;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+.infoblock a:hover {
+    color: #a52a2a;
+    background-color: #fffaf0;
+    border-color: #a52a2a;
+}
+.infoblock h1.travel-title {
+    color: #222;
+    font-size: 20px;
+    margin-top: 25px;
+}
+
+
+/* 5. MAIN CONTENT BLOCK (Article Text) */
+.text-block1 { 
+    width: 70%; 
+    min-width: 300px;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.text-block1 h2 {
+    font-family: 'Playfair Display', serif;
+    color: #a52a2a; /* Terracotta Red for Section Titles */
+    border-left: 5px solid #e0a800; /* Gold accent bar */
+    padding-left: 15px;
+    margin-top: 40px;
+    margin-bottom: 15px;
+    font-weight: 700;
+    font-size: 28px;
+}
+.text-block1 h2:first-child {
+    margin-top: 0;
+}
+.text-block1 p {
+    line-height: 1.8;
+    text-align: justify;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+/* 6. FACT TABLE STYLING (Earthy Tones) */
+table {
+    width: 100%;
+    margin: 30px 0;
+    border-collapse: collapse;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+th {
+    text-align: left;
+    background-color: #a52a2a; /* Terracotta Red Header */
+    color: white;
+    font-weight: 700;
+    padding: 12px 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    background-color: #f9f9f9;
+}
+tr:nth-child(even) td {
+    background-color: #f3f3f3; /* Subtle striping */
+}
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* 7. TICKETING SECTION */
+.ticketing-section {
+    padding: 30px;
+    background: #f7f7f7;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-top: 30px;
+}
+.ticketing-section h2 {
+    color: #e0a800; /* Gold accent */
+    border-left: 5px solid #a52a2a;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+.ticketing-section a {
+    display: block;
+    text-align: center;
+    color: #a52a2a;
+    font-weight: 700;
+    padding: 10px 0;
+    text-transform: uppercase;
+    text-decoration: underline;
+}
+.ticketing-section ol {
+    padding-left: 20px;
+    line-height: 1.6;
+}
+
+/* 8. NEXT/PREVIOUS NAVIGATION BUTTONS */
+.nav-buttons {
+    text-align: right;
+    padding: 0 4% 50px;
+}
+.next {
+    background-color: #e0a800; /* Gold button */
+    color: #222;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s;
+    letter-spacing: 1px;
+    font-size: 16px;
+}
+.next:hover {
+    background-color: #a52a2a;
+    color: white;
+    box-shadow: 0 0 10px rgba(165, 42, 42, 0.7);
+}
+
+/* 9. MEDIA QUERY (RESPONSIVENESS) */
+@media (max-width: 992px) {
+    .main-content-wrapper {
+        flex-direction: column; 
+        margin-top: 20px;
+    }
+    .text-block1 {
+        order: 1; 
+        width: auto;
+        margin-bottom: 30px;
+    }
+    .sidebar {
+        order: 2;
+        width: 100%;
+        position: static; 
+    }
+    .text-block {
+        width: 90%;
+    }
+    .text-block h3 {
+        font-size: 30px;
+    }
+}
+	</style>
+		</head>
+
+    
+    <body>
+	<div class="logo"><h1>7 W TOURISM</h1></div>
+<div class="container">
+    <iframe src="Slider Images\petrasliderimage.html" title="Petra Image Slider"></iframe>
+    
+    <div class="home"><a href="..\index.html">HOME</a></div>
+    
+    <div class="text-block">
+        <h3>PETRA: THE ROSE-RED CITY</h3>
+        <p>Petra is half-built, half-carved into the rock, and is surrounded by mountains riddled with passages and gorges. Petra is a historic and archaeological city in southern Jordan.</p>
+    </div>
+
+</div>
+
+<div class="main-content-wrapper">
+
+    <div class="sidebar">
+        
+        <div class="infoblock">
+            <h1>More Information</h1>
+            <p><a href="https://visitpetra.jo/" target="_blank">Official Website</a><br>
+            <a href="https://en.wikipedia.org/wiki/Petra" target="_blank">Wikipedia</a><br></p>
+            
+            <h1 class="travel-title">TRAVELLING & HOTELS</h1>
+            <p>
+            <a href="https://www.booking.com/region/jo/petra.html" target="_blank">Book on Booking.com</a><br>
+            <a href="https://www.tripadvisor.in/Hotels-g318895-Petra_Wadi_Musa_Ma_an_Governorate-Hotels.html" target="_blank">Trip Advisor Hotels</a><br>
+            <a href="https://in.hotels.com/de1643775-qu4/luxury-hotels-near-petra-wadi-musa-jordan/" target="_blank">Hotels.com</a>
+            </p>
+        </div>
+
+        <div class="mapblock">
+            <h2>MAP LOCATION</h2>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m11!1m3!1d1519.3790500085827!2d35.45170498947266!3d30.32227621955387!2m2!1f0!2f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15016eeb79d3cf39%3A0xa40550ba81476059!2sThe%20Treasury!5e1!3m2!1sen!2sin!4v1627923688169!5m2!1sen!2sin" 
+            style="border:0;" allowfullscreen="" loading="lazy" title="Map Location of Petra"></iframe>
+        </div>
+    </div> <div class="text-block1">
+        
+        <h2>Introduction</h2>
+        <p>Petra, Arabic Batra, ancient city, centre of an Arab kingdom in Hellenistic and Roman times, the ruins of which are in southwest Jordan. Located amid rugged desert canyons and mountains in what is now the southwestern corner of the Hashemite Kingdom of Jordan, Petra was once a thriving trading center and the capital of the Nabataean empire between 400 B.C. and A.D. 106.</p>
+
+        <p>The city sat empty and in near ruin for centuries. Only in the early 1800s did a European traveler disguise himself in Bedouin costume and infiltrate the mysterious locale. In 1985, the Petra Archaeological Park was declared a UNESCO World Heritage site, and in 2007 it was named one of the new seven wonders of the world.</p>
+        
+        <h2>History</h2>
+        <p>The Nabataeans, before they were conquered and absorbed into the Roman Empire, controlled a vast tract of the Middle East from modern-day Israel and Jordan into the northern Arabian peninsula. The remains of their innovative networks of water capture, storage, transport, and irrigation systems are found to this day throughout this area.</p>
+        <p>Scholars know the Nabataeans were in Petra since at least 312 B.C., says archaeologist Zeidoun Al-Muheisen of Jordan's Yarmouk University.</p>
+        <p>Al-Muheisen, who has been excavating in Petra since 1979 and specializes in the Nabataean period, says no one has yet found any archaeological evidence dating back to the fourth century B.C. The earliest findings thus far date back only to the second and first centuries B.C.</p>
+        <p>But more clues remain beneath the surface. "We have uncovered just 15 percent of the city," he says.The vast majority-85 percent-is still underground and untouched."</p>
+        <p>Numerous scrolls in Greek and dating to the Byzantine period were discovered in an excavated church near the Winged Lion Temple in Petra in December 1993.</p>
+        <p>Researchers at the American Center of Oriental Research in Amman, the capital, are now analyzing the scrolls and hope they will shed light on life in Petra during this period.</p>
+        <p>Once Rome formally took possession of Petra in A.D. 106, its importance in international trade began to wane. The decay of the city continued, aided by earthquakes and the rise in importance of sea trade routes, and Petra reached its nadir near the close of the Byzantine Empire's rule, around A.D. 700.</p>
+
+        <h2>Construction</h2>
+        <p>The city was built on a terrace, pierced from east to west by the Wadi Musa (the Valley of Moses)-one of the places where, according to tradition, the Israelite leader Moses struck a rock and water gushed forth. The valley is enclosed by sandstone cliffs veined with shades of red and purple varying to pale yellow, and for this reason Petra was called by the 19th-century English biblical scholar John William Burgon a "rose-red city half as old as Time". Carved directly into vibrant red, white, pink, and sandstone cliff faces, the prehistoric Jordanian city of Petra was "lost" to the Western world for hundreds of years.</p>
+        
+        <table>
+            <tbody>
+                <tr><th>Location</th><td>Ma'an Governorate, Jordan</td></tr>
+                <tr><th>Year of Construction</th><td>Possibly as early as 5th century BC</td></tr>
+                <tr><th>Area</th><td>264 square kilometres (102 sq mi)</td></tr>
+                <tr><th>Elevation</th><td>810 m (2,657 ft)</td></tr>
+                <tr><th>Significance</th><td>One of the Seven Wonders of the World</td></tr>
+            </tbody>
+        </table>
+        
+        <div class="ticketing-section">
+            <h2>Ticketing and Visit</h2>
+            <a href="https://www.visitpetra.jo/Pages/viewpage.aspx?pageID=138" target="_blank">>> Official Website - Ticketing Information <<</a>
+						
+            <h3>Notes:</h3>
+            <ol>
+                <li>Please submit your valid passport or ID to the tickets office.</li>
+                <li>Tickets are available by cash or Credit cards .</li>
+                <li>Children under 12 years are free of charge.</li>
+                <li>The residents fee is 1 JD as long as the resident is holding a valid residence card issued for 1 year at least.</li>
+                <li>Jordan pass ticket doesn’t include the Night event "Petra by Night"</li>
+                <li>Read more about Petra by night tickets</li>
+            </ol>
+        </div>
+        
+    </div> </div> <div class="nav-buttons">
+    <a href="tajmahal.html" class="next">Next Location → </a>
+</div>
+
+</body>
+</html>

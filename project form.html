@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Seven Wonders Booking & Feedback</title>
+
+    <style>
+        /* 1. FONT & BASE STYLES */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap');
+        
+        body{
+            background: url("images/img-5.jpg") no-repeat center center/cover;
+            background-attachment: fixed; /* Fixes background for better aesthetic */
+            font-family: 'Montserrat', sans-serif;
+            color: #333; /* Default text color */
+        }
+
+        center{
+            /* Add some vertical space to pull the content down from the top */
+            padding: 40px 0; 
+        }
+
+        /* 2. HOME BUTTON */
+        .home-btn{
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #D4AF37; /* Imperial Gold */
+            color: #34495E; /* Dark Stone */
+            padding: 10px 18px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 25px; /* More rounded */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+        .home-btn:hover{
+            background: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            color: #D4AF37;
+        }
+
+        /* 3. MAIN FORM CONTAINER */
+        .form-container table{
+            background: rgba(255,255,255,0.1);
+            padding: 30px 40px;
+            border-radius: 15px;
+            color: white;
+            backdrop-filter: blur(15px); /* Stronger blur for premium look */
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow: 0 0 30px rgba(0,0,0,0.6); /* Deeper shadow */
+            border: 1px solid rgba(255, 255, 255, 0.3); /* Subtle white edge */
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 4. HEADERS */
+        h1{
+            font-family: 'Playfair Display', serif;
+            color: white;
+            text-shadow: 0 0 12px rgba(0,0,0,0.9);
+            font-size: 36px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+        h4{
+            font-weight: 400;
+            margin: 10px 0;
+            white-space: nowrap; /* Prevents labels from wrapping */
+        }
+        
+        /* 5. INPUT STYLING */
+        input, select, textarea{
+            width: 100%; /* Use 100% width for responsiveness */
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            margin: 8px 0;
+            outline: none;
+            background: rgba(255, 255, 255, 0.9); /* Slightly transparent white input field */
+            color: #333;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus, textarea:focus{
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.5); /* Gold ring effect */
+        }
+
+        textarea{
+            resize: vertical; /* Allow vertical resize only */
+            height: 100px;
+        }
+        
+        /* Radio Button alignment fix */
+        input[type="radio"] {
+            width: auto;
+            margin-right: 5px;
+            box-shadow: none;
+        }
+        
+        /* 6. BUTTONS */
+        input[type="submit"], input[type="reset"]{
+            width: 100%;
+            font-weight: 600;
+            background: #D4AF37; /* Imperial Gold */
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+        }
+
+        input[type="submit"]:hover,
+        input[type="reset"]:hover{
+            background: #B8860B; /* Darker Gold on hover */
+            color: #222;
+        }
+        
+        /* 7. RESPONSIVENESS */
+        @media (max-width: 650px) {
+            .form-container table {
+                padding: 20px 15px;
+                width: 90%;
+            }
+            /* Stack table cells vertically on small screens */
+            .form-container table td, 
+            .form-container table tr {
+                display: block;
+                width: 100%;
+            }
+            .form-container table td:first-child {
+                padding-bottom: 0;
+            }
+            h1 {
+                font-size: 30px;
+            }
+            
+            /* Make buttons full width */
+            input[type="submit"], input[type="reset"] {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            /* Adjust radio button grouping */
+            td input[type="radio"] {
+                margin-top: 10px;
+                width: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<a href="index.html" class="home-btn">Home</a>
+
+<center>
+<h1 style="color:white;">Seven Wonders – Booking & Feedback</h1><br>
+
+<form action="thankyou.html" class="form-container">
+<table>
+
+<tr>
+<td><h4>Name :</h4></td>
+<td><input type="text" name="name" required></td>
+</tr>
+
+<tr>
+<td><h4>Age :</h4></td>
+<td><input type="number" name="age" min="5" max="100" required></td>
+</tr>
+
+<tr>
+<td><h4>Gender :</h4></td>
+<td style="text-align: left;">
+    <input type="radio" id="male" name="gender" value="Male" required> <label for="male">Male</label>
+    <input type="radio" id="female" name="gender" value="Female"> <label for="female">Female</label>
+    <input type="radio" id="other" name="gender" value="Other"> <label for="other">Other</label>
+</td>
+</tr>
+
+<tr>
+<td><h4>Nationality :</h4></td>
+<td><input type="text" name="nationality" required></td>
+</tr>
+
+<tr>
+<td><h4>Email :</h4></td>
+<td><input type="email" name="mail" required></td>
+</tr>
+
+<tr>
+<td><h4>Phone :</h4></td>
+<td><input type="tel" name="phone"></td>
+</tr>
+
+<tr>
+<td><h4>Date of Visit :</h4></td>
+<td><input type="date" name="date" required></td>
+</tr>
+
+<tr>
+<td><h4>No. of Tickets :</h4></td>
+<td>
+<select name="tickets" required>
+<option value="">Select</option>
+<option>1 Ticket</option>
+<option>2 Tickets</option>
+<option>3 Tickets</option>
+<option>4 Tickets</option>
+<option>More than 4</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td><h4>Choose Wonder :</h4></td>
+<td>
+<select id="wonder" name="wonder" required>
+<option value="">Select Wonder</option>
+<option value="Taj Mahal">Taj Mahal</option>
+<option value="Machu Picchu">Machu Picchu</option>
+<option value="Petra">Petra</option>
+<option value="Great Wall of China">Great Wall of China</option>
+<option value="Christ the Redeemer">Christ the Redeemer</option>
+<option value="Colosseum">Colosseum</option>
+<option value="Chichen Itza">Chichen Itza</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td><h4>Destination Country :</h4></td>
+<td>
+<select id="country" name="country" required>
+<option value="">Select Country</option>
+<option>India</option>
+<option>Peru</option>
+<option>Jordan</option>
+<option>China</option>
+<option>Brazil</option>
+<option>Italy</option>
+<option>Mexico</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td><h4>Travel Type :</h4></td>
+<td>
+<select name="travel-type" required>
+<option value="">Select</option>
+<option>Solo Trip</option>
+<option>Couple Trip</option>
+<option>Family Trip</option>
+<option>Friends Group</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td><h4>Suggestions :</h4></td>
+<td><textarea name="suggestions" required></textarea></td>
+</tr>
+
+<tr>
+<td colspan="2">
+    <input type="submit" value="Book Now">
+    <input type="reset" value="Reset">
+</td>
+</tr>
+
+</table>
+</form>
+</center>
+
+<script>
+/* ===== ELEMENT REFERENCES ===== */
+const form = document.querySelector("form");
+const wonderSelect = document.getElementById("wonder");
+const countrySelect = document.getElementById("country");
+
+/* ===== WONDER ↔ COUNTRY MAP ===== */
+const map = {
+    "Taj Mahal": "India",
+    "Machu Picchu": "Peru",
+    "Petra": "Jordan",
+    "Great Wall of China": "China",
+    "Christ the Redeemer": "Brazil",
+    "Colosseum": "Italy",
+    "Chichen Itza": "Mexico"
+};
+
+/* ===== WONDER → COUNTRY ===== */
+wonderSelect.addEventListener("change", () => {
+    countrySelect.value = map[wonderSelect.value] || "";
+});
+
+/* ===== COUNTRY → WONDER ===== */
+countrySelect.addEventListener("change", () => {
+    const entry = Object.entries(map).find(
+        ([_, country]) => country === countrySelect.value
+    );
+    wonderSelect.value = entry ? entry[0] : "";
+});
+
+/* ===== LOAD FROM LOCAL STORAGE ===== */
+window.addEventListener("load", () => {
+    const saved = localStorage.getItem("sevenWondersBooking");
+    if (!saved) return;
+
+    const data = JSON.parse(saved);
+
+    form.name.value = data.name || "";
+    form.age.value = data.age || "";
+    form.nationality.value = data.nationality || "";
+    form.mail.value = data.email || "";
+    form.phone.value = data.phone || "";
+    form.date.value = data.date || "";
+    form.tickets.value = data.tickets || "";
+    form.wonder.value = data.wonder || "";
+    form.country.value = data.country || "";
+    form["travel-type"].value = data.travelType || "";
+    form.suggestions.value = data.suggestions || "";
+
+    document.querySelectorAll("input[name='gender']").forEach(r => {
+        if (r.value === data.gender) r.checked = true;
+    });
+});
+
+/* ===== FORM SUBMIT VALIDATION + SAVE ===== */
+form.addEventListener("submit", (e) => {
+
+    const age = parseInt(form.age.value);
+    const tickets = form.tickets.value;
+    const email = form.mail.value.trim();
+    const phone = form.phone.value.trim();
+
+    
+    if (age < 18 && tickets === "1 Ticket") {
+        alert("Visitors below 18 years must book more than 1  ticket for your parents or gaurdian.");
+        e.preventDefault();
+        return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        alert("Please enter a valid email address.");
+        e.preventDefault();
+        return;
+    }
+
+    
+    const phoneRegex = /^[6-9]\d{9}$/;
+    if (phone !== "" && !phoneRegex.test(phone)) {
+        alert("Please enter a valid 10-digit mobile number.");
+        e.preventDefault();
+        return;
+    }
+
+    
+    const bookingData = {
+        name: form.name.value,
+        age: age,
+        gender: form.gender.value,
+        nationality: form.nationality.value,
+        email: email,
+        phone: phone,
+        date: form.date.value,
+        tickets: tickets,
+        wonder: form.wonder.value,
+        country: form.country.value,
+        travelType: form["travel-type"].value,
+        suggestions: form.suggestions.value
+    };
+
+    localStorage.setItem(
+        "sevenWondersBooking",
+        JSON.stringify(bookingData)
+    );
+
+    alert("Booking saved successfully using JavaScript & Local Storage 💾");
+});
+
+
+form.addEventListener("reset", () => {
+    localStorage.removeItem("sevenWondersBooking");
+});
+</script>
+
+</body>
+</html>

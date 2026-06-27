@@ -1,0 +1,422 @@
+<html>
+    <head>
+	<style>
+/* 1. FONT & BASE STYLES */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap');
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: #222;
+    background-color: #f0e4d7; /* Warm stone/beige background */
+    margin: 0;
+    padding-top: 60px; 
+}
+
+/* 2. HEADER AND NAVIGATION ELEMENTS */
+.logo { 
+    position: absolute;
+    top: 25px;
+    left: 4%;
+    z-index: 10;
+    color: #fff; 
+    text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.9);
+    font-size: 14px;
+}
+.logo h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 2px;
+}
+.home a { 
+    position: absolute;
+    top: 20px;
+    right: 4%;
+    z-index: 10;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #222;
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    text-transform: uppercase;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: background-color 0.3s, color 0.3s;
+}
+.home a:hover {
+    background-color: #8B0000; /* Imperial Crimson Accent */
+    color: white;
+}
+
+/* 3. SLIDER AND MAIN TITLE OVERLAY */
+.container {
+    position: relative; 
+    width: 100%;
+    margin-bottom: 50px;
+}
+.container iframe {
+    display: block;
+    width: 100%;
+    height: 80vh; 
+    min-height: 450px;
+    border: none;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+}
+.text-block { 
+    position: absolute;
+    top: 75%; 
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: 1000px;
+    
+    /* Darker, rich shadow look */
+    background-color: rgba(50, 40, 30, 0.8); /* Deep Bronze/Brown */
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    
+    color: white;
+    padding: 30px 40px;
+    border-radius: 12px;
+    border-left: 5px solid #8B0000; /* Crimson accent on the side */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+.text-block h3 {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-top: 0;
+    color: #ffd700; /* Gold accent color */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+.text-block p {
+    font-size: 17px;
+    line-height: 1.7;
+    text-align: center;
+    font-weight: 300;
+    margin-bottom: 0;
+}
+
+/* 4. MAIN LAYOUT: TWO COLUMN STRUCTURE (Flexbox) */
+.main-content-wrapper {
+    display: flex;
+    width: 92%;
+    max-width: 1300px;
+    margin: -30px auto 50px;
+    padding: 20px 0;
+    gap: 30px; 
+}
+
+/* Sidebar Columns (Map and Info) */
+.sidebar {
+    width: 30%;
+    min-width: 280px;
+    padding: 10px 0;
+    position: sticky;
+    top: 80px; 
+    align-self: flex-start;
+}
+
+.mapblock, .infoblock { 
+    position: static; 
+    background-color: #fff;
+    color: #333;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+.infoblock {
+    border-top: 5px solid #8B0000; /* Crimson Accent */
+}
+.mapblock {
+    border-top: 5px solid #a0522d; /* Bronze Accent */
+}
+
+
+.mapblock h2, .infoblock h1 {
+    font-family: 'Playfair Display', serif;
+    color: #8B0000; /* Crimson Red for Titles */
+    font-size: 24px;
+    text-align: center;
+    border-bottom: 2px solid #a0522d; /* Bronze line separator */
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+.mapblock iframe {
+    display: block;
+    width: 100%;
+    height: 300px;
+    border-radius: 5px;
+}
+.infoblock a {
+    color: #555;
+    display: block;
+    padding: 8px 0;
+    margin: 5px 0;
+    border-radius: 4px;
+    text-decoration: none;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+.infoblock a:hover {
+    color: #8B0000;
+    background-color: #fffafa; /* Light crimson hover */
+    border-color: #8B0000;
+}
+.infoblock h1.travel-title {
+    color: #222;
+    font-size: 20px;
+    margin-top: 25px;
+}
+
+
+/* 5. MAIN CONTENT BLOCK (Article Text) */
+.text-block1 { 
+    width: 70%; 
+    min-width: 300px;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.text-block1 h2 {
+    font-family: 'Playfair Display', serif;
+    color: #8B0000; /* Crimson Red for Section Titles */
+    border-left: 5px solid #a0522d; /* Bronze accent bar */
+    padding-left: 15px;
+    margin-top: 40px;
+    margin-bottom: 15px;
+    font-weight: 700;
+    font-size: 28px;
+}
+.text-block1 h2:first-child {
+    margin-top: 0;
+}
+.text-block1 p {
+    line-height: 1.8;
+    text-align: justify;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+.text-block1 ul {
+    list-style-type: none; /* Remove default bullets for custom styling */
+    padding-left: 0;
+}
+.text-block1 ul li {
+    line-height: 1.6;
+    margin-bottom: 5px;
+    padding-left: 20px;
+    position: relative;
+}
+.text-block1 ul li:before {
+    content: "\2022"; /* Custom bullet point */
+    color: #8B0000; /* Crimson color */
+    font-weight: bold; 
+    display: inline-block; 
+    width: 1em;
+    margin-left: -1em;
+}
+
+
+/* 6. FACT TABLE STYLING */
+table {
+    width: 100%;
+    margin: 30px 0;
+    border-collapse: collapse;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+th {
+    text-align: left;
+    background-color: #a0522d; /* Bronze Header */
+    color: #ffd700; /* Gold Text */
+    font-weight: 700;
+    padding: 12px 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    background-color: #f9f9f9;
+}
+tr:nth-child(even) td {
+    background-color: #f3f3f3; 
+}
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* 7. TICKETING SECTION */
+.ticketing-section {
+    padding: 25px;
+    background: #fdf5e6; /* Pale Gold background for ticket info */
+    border: 1px solid #a0522d;
+    border-radius: 8px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+.ticketing-section h2 {
+    font-family: 'Playfair Display', serif;
+    color: #8B0000;
+    font-size: 24px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #a0522d;
+}
+.ticketing-section a {
+    display: block;
+    text-align: center;
+    color: #8B0000;
+    font-weight: 700;
+    padding: 8px 0;
+    text-transform: uppercase;
+    text-decoration: underline;
+}
+.ticketing-section a:hover {
+    color: #a0522d;
+}
+.ticketing-section ul {
+    padding-left: 20px;
+    line-height: 1.6;
+}
+
+/* 8. NEXT/PREVIOUS NAVIGATION BUTTONS */
+.nav-buttons {
+    text-align: right;
+    padding: 0 4% 50px;
+}
+.next {
+    background-color: #8B0000; /* Crimson button */
+    color: white;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s;
+    letter-spacing: 1px;
+    font-size: 16px;
+}
+.next:hover {
+    background-color: #a0522d;
+    color: white;
+    box-shadow: 0 0 10px rgba(139, 0, 0, 0.7);
+}
+
+/* 9. MEDIA QUERY (RESPONSIVENESS) */
+@media (max-width: 992px) {
+    .main-content-wrapper {
+        flex-direction: column; 
+        margin-top: 20px;
+    }
+    .text-block1 {
+        order: 1; 
+        width: auto;
+        margin-bottom: 30px;
+    }
+    .sidebar {
+        order: 2;
+        width: 100%;
+        position: static; 
+    }
+    .text-block {
+        width: 90%;
+    }
+    .text-block h3 {
+        font-size: 30px;
+    }
+}
+	</style>
+		</head>
+
+    
+    <body>
+	<div class="logo"><h1>7 W TOURISM</h1></div>
+<div class="container">
+    <iframe src="Slider Images\colosseumsliderimage.html" title="Colosseum Image Slider"></iframe>
+    
+    <div class="home"><a href="..\index.html">HOME</a></div>
+    
+    <div class="text-block">
+        <h3>THE ROMAN COLOSSEUM</h3>
+        <p>The Colosseum is an oval amphitheatre in the centre of the city of Rome, Italy, just east of the Roman Forum. It is the largest ancient amphitheatre ever built, and is still the largest standing amphitheatre in the world today, despite its age. </p>
+    </div>
+</div>
+
+<div class="main-content-wrapper">
+
+    <div class="sidebar">
+        
+        <div class="infoblock">
+            <h1>More Information</h1>
+            <p><a href="https://www.il-colosseo.it/en/index.php" target="_blank">Official Website</a><br>
+            <a href="https://en.wikipedia.org/wiki/Colosseum" target="_blank">Wikipedia</a><br></p>
+            
+            <h1 class="travel-title">TRAVELLING & HOTELS</h1>
+            <p>
+            <a href="https://www.booking.com/landmark/it/colosseum.html" target="_blank">Book on Booking.com</a><br>
+            <a href="https://www.tripadvisor.in/HotelsNear-g187791-d192285-Colosseum-Rome_Lazio.html" target="_blank">Trip Advisor Hotels</a><br>
+            <a href="https://in.hotels.com/de709950/book-near-colosseum-rome-italy-hotel-rooms/" target="_blank">Hotels.com</a>
+            </p>
+        </div>
+
+        <div class="mapblock">
+            <h2>MAP LOCATION</h2>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2970.106200667429!2d12.49010991494435!3d41.8905730726134!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132f61b6fc6433df%3A0x165f79d5d2332163!2sColosseo%2C%2000184%20Roma%20RM%2C%20Italy!5e0!3m2!1sen!2sin!4v1627805595265!5m2!1sen!2sin" 
+            style="border:0;" allowfullscreen="" loading="lazy" title="Map Location of the Colosseum"></iframe>
+        </div>
+    </div> <div class="text-block1">
+        
+        <h2>Introduction</h2>
+		<p>Called by the ancient Romans, "Anphitheatrum Flavlum" (Flavian Amphitheatre), the Colosseum is the most famous and impressive monument of ancient Rome, as well as the largest amphitheater in the world. The name is undoubtedly linked to the large size of the building but derives above all from the fact that nearby there was a colossal statue of Nero and bronze. In 1990, the Colosseum, along with all the historical center of Rome, the Vatican extraterritorial zones in Italy and the Basilica of St. Paul Outside the Walls, was listed as a World Heritage Site by UNESCO, while in July 2007 was included among the New seven Wonders of the World.</p>
+
+        <h2>Construction</h2>
+		<p>The construction took place in the area occupied by the enormous house of Nero's Domus Aurea, built after the great fire of Rome in 64, which was supposed to be a valley surrounded by the hills of Velia, Palatine, Celio, Opium, and Fagutale and was crossed by a stream that ran in the direction of the Tiber along a path that roughly follows the actual street of San Gregorio.</p>
+        <p>The presence of the pond was abundantly exploited to save on foundations made of travertine pillars resting on a ring of concrete continuous, interrupted only by a few culverts for the flow of groundwater that would otherwise have flooded the entire area.</p>
+        <p>After killing the emperor's statue was remodeled to depict the sun god, by adding the appropriate solar crown. The Colosseum was then moved from its original location to make way for the Temple of Venus and Rome under Hadrian. The site of the base of the colossal statue after the move and is currently marked by a modern tufa base.</p>
+        <p>The Flavian Amphitheater is elliptical in shape, with a circumference of 527 meters, 188 meters along the major axis and the minor axis 156, and is 57 meters high. Could hold up to 70,000 seats and the arena was 76 meters x 46. The first 3 floors were made of arches framed by half-columns, the fourth floor is scompartito by pilasters and there were inserted the poles that supported the large curtain into wedges to protect the spectators from the sun.</p>
+
+        <h2>The Colosseum in Ancient Times</h2>
+		<p>During the Roman Empire and under the motto of "Bread and Circuses" the Roman Colosseum (known then as Flavian Amphitheatre) allowed more than 50,000 people to enjoy its finest spectacles. The exhibitions of exotic animals, executions of prisoners, recreations of battles and gladiator fights kept the Roman people entertained for years.</p>
+        <p>The Colosseum remained active for over 500 years. The last recorded games in history were celebrated in the 6th century.</p>
+        <p>Since the 6th century the Colosseum has suffered lootings, earthquakes and even bombings during World War Two. Demonstrating a great survival instinct, the Colosseum was used for decades as a storehouse, church, cemetery and even a castle for nobility.</p>
+
+        <h2>The Colosseum in the present day</h2>
+		<p>At present the Colosseum is, along with the Vatican City, Rome's greatest tourist attraction. Each year 6 million tourists visit it. On 7 July 2007 the Colosseum became one of the Seven Wonders of the Modern World.</p>
+        
+        <table>
+			<tbody>
+                <tr><th>Location</th><td>Regio III Isis et Serapis, Rome, Italy</td></tr>
+                <tr><th>Year of Construction</th><td>70 - 80 AD</td></tr>
+                <tr><th>Built By</th><td>Vespasian, Titus</td></tr>
+                <tr><th>Type of structure</th><td>Amphitheatre</td></tr>
+                <tr><th>Significance</th><td>One of the Seven Wonders of the World</td></tr>
+			</tbody>
+		</table>
+		
+        <div class="ticketing-section">
+            <h2>Pay a Visit: Ticketing and Entry</h2>
+            <p>There are these types of ticket:</p>
+            <ul>
+                <li><u>Ordinary ticket 24h</u> : valid for 24 hours from the first entrance which can take place either at the Colosseum or at the archaeological area of the Roman Forum - Palatine Hill. It includes an entrance to the Colosseum, at the time chosen during the purchase phase, with access to the first and second order (without the arena floor) and an entrance to the Roman Forum - Palatine Hill, without time limits.</li>
+                <li><u>Full Experience</u> : valid 48 hours from first use and, compared to the standard ticket, also allows access to the Colosseum Arena or Colosseum Underground and four sites of the Roman-Palatine Forum: the Oratorio dei Quaranta Martyrs, the Palatine Museum (I level), the exterior of the House of Augustus and Schola Praeconum (open until 5.30 pm)</li>
+                <li><u>Reduced ticket</u> : EURO 2.00 for citizens of the European Union between 18 and 25 years of age (completed, upon presentation of identity document)</li>
+                <li><u>Free</u>: for all citizens under the age of 18</li>
+            </ul>
+            <a href="https://www.il-colosseo.it/en/informazioni-colosseo.php?" target="_blank">>> Click to view more about Ticketing and Visit <<</a>
+        </div>
+						
+    </div> </div> <div class="nav-buttons">
+    <a href="christredeemer.html" class="next">Next Location → </a>
+</div>
+
+</body>
+</html>

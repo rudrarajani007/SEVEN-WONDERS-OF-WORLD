@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Thank You – Seven Wonders</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap');
+
+body{
+    margin:0;
+    height:100vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                url("images/img-5.jpg") center/cover no-repeat;
+    font-family: 'Montserrat', sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+}
+
+/* HOME BUTTON */
+.home-btn{
+    position:absolute;
+    top:20px;
+    left:20px;
+    background:#D4AF37;
+    color:#222;
+    padding:10px 20px;
+    text-decoration:none;
+    font-weight:600;
+    border-radius:25px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.5);
+    transition:0.3s;
+}
+.home-btn:hover{
+    background:white;
+    color:#D4AF37;
+}
+
+/* CARD */
+.card{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(15px);
+    padding:40px 50px;
+    border-radius:20px;
+    text-align:center;
+    max-width:550px;
+    box-shadow:0 0 35px rgba(0,0,0,0.7);
+}
+
+.card h1{
+    font-family:'Playfair Display', serif;
+    font-size:38px;
+    margin-bottom:15px;
+    color:#FFD700;
+}
+
+.card p{
+    font-size:16px;
+    line-height:1.7;
+    margin:10px 0;
+}
+
+.highlight{
+    color:#FFD700;
+    font-weight:600;
+}
+
+.footer-note{
+    margin-top:25px;
+    font-style:italic;
+    font-size:14px;
+    opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="home-btn">Home</a>
+
+<div class="card">
+    <h1>Thank You!</h1>
+    <p id="userMessage">Your booking has been recorded successfully.</p>
+
+    <p>
+        We are excited to help you explore  
+        <span class="highlight">one of the Seven Wonders of the World</span>.
+    </p>
+
+    <p class="footer-note">
+        “ज़िन्दगी एक सफ़र है सुहाना,
+        यहाँ कल क्या हो, किसने जाना।”
+    </p>
+</div>
+
+<script>
+// Read data from localStorage
+const data = localStorage.getItem("sevenWondersBooking");
+
+if(data){
+    const booking = JSON.parse(data);
+
+    document.getElementById("userMessage").innerHTML = `
+        Dear <span class="highlight">${booking.name}</span>,<br><br>
+        Your visit to <span class="highlight">${booking.wonder}</span>
+        in <span class="highlight">${booking.country}</span>
+        has been successfully recorded.
+    `;
+}
+</script>
+
+</body>
+</html>

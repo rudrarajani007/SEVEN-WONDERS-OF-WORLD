@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>7 Wonders Tourism</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Open Sans',sans-serif}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    top:0; left:0;
+    width:100%;
+    background:rgba(255,255,255,0.95);
+    padding:10px 30px;
+    z-index:999;
+}
+.nav-container{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+.nav-brand{
+    font-size:32px;
+    font-weight:600;
+    color:#d4d4d4;
+}
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:18px;
+}
+.nav-links li{position:relative}
+.nav-links a{
+    text-decoration:none;
+    font-size:12px;
+    font-weight:700;
+    text-transform:uppercase;
+    color:#333;
+}
+.nav-links a:hover{color:#03a9f4}
+
+/* DROPDOWN */
+.dropdown-menu{
+    display:none;
+    position:absolute;
+    top:100%;
+    background:#fff;
+    list-style:none;
+    min-width:200px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+.dropdown:hover .dropdown-menu{display:block}
+.dropdown-menu li a{
+    display:block;
+    padding:10px;
+    font-size:12px;
+    color:#333;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:url("images/mainpage.jpg") center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:#fff;
+}
+.hero h1{
+    font-size:70px;
+    font-weight:100;
+    text-transform:uppercase;
+}
+.hero b{font-weight:700}
+.hero a{
+    display:inline-block;
+    margin-top:30px;
+    padding:10px 25px;
+    border:1px solid #fff;
+    color:#fff;
+    text-decoration:none;
+}
+.hero a:hover{
+    background:#fff;
+    color:#03a9f4;
+}
+
+/* ABOUT */
+#about{
+    padding:80px 20px;
+    text-align:center;
+}
+#about h1{font-size:36px;margin-bottom:20px}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+    padding:40px;
+}
+.card{
+    position:relative;
+    overflow:hidden;
+}
+.card img{
+    width:100%;
+    height:100%;
+    transition:0.4s;
+}
+.card:hover img{transform:scale(1.07)}
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.8);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    transition:0.3s;
+}
+.card:hover .overlay{opacity:1}
+.overlay h3{
+    color:#fff;
+    letter-spacing:2px;
+}
+
+/* CONTACT */
+#contacts{
+    text-align:center;
+    margin:40px 0;
+}
+#contacts img{
+    max-width:100%;
+}
+
+/* FOOTER */
+footer{
+    background:#000;
+    padding:20px;
+    text-align:center;
+}
+
+footer div{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+footer a image{
+    height: 50px;
+    width: fit-content;
+}
+
+
+footer img{
+    width:30px;
+    margin:0 10px;
+}
+footer p{
+    color:white;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="nav-container">
+        <div class="nav-brand">7W TOURISM</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li class="dropdown">
+                <a href="#">7 Wonders ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="Locations/tajmahal.html">Taj Mahal</a></li>
+                    <li><a href="Locations/machupicchu.html">Machu Picchu</a></li>
+                    <li><a href="Locations/colosseum.html">Colosseum</a></li>
+                    <li><a href="Locations/christredeemer.html">Christ the Redeemer</a></li>
+                    <li><a href="Locations/wallofchina.html">Great Wall of China</a></li>
+                    <li><a href="Locations/chichenitza.html">Chichen Itza</a></li>
+                    <li><a href="Locations/petra.html">Petra</a></li>
+                </ul>
+            </li>
+            <li><a href="Virtual tour.html">Virtual Tour</a></li>
+            <li><a href="project form.html">Feedback</a></li>
+            <li><a href="#contacts">Contact</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="facts.html">Facts</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div>
+        <h1>Welcome to <b>Wonders</b></h1>
+        <a href="#about">See More</a>
+    </div>
+</section>
+
+<section id="about">
+    <h1>EXPLORE THE <i>WONDERS</i></h1>
+    <p>“The gladdest moment in human life is a departure into unknown lands.”</p>
+    <p>"If you don't visit god's own creation then your life is worthless"</p>
+    <p><b>- Avadh Raval</b></p>
+</section>
+
+<section class="grid">
+    <a class="card" href="Locations/tajmahal.html"><img src="images/taj.jpg"><div class="overlay"><h3>TAJ MAHAL</h3></div></a>
+    <a class="card" href="Locations/machupicchu.html"><img src="images/machupichu.jpg"><div class="overlay"><h3>MACHU PICCHU</h3></div></a>
+    <a class="card" href="Locations/colessum.html"><img src="images/colosseum.jpg"><div class="overlay"><h3>COLOSSEUM</h3></div></a>
+    <a class="card" href="Locations/christredeemer.html"><img src="images/jesus.jpg"><div class="overlay"><h3>CHRIST REDEEMER</h3></div></a>
+    <a class="card" href="Locations/wallofchina.html"><img src="images/chinawall.jpg"><div class="overlay"><h3>GREAT WALL</h3></div></a>
+    <a class="card" href="Locations/chichenitza.html"><img src="images/chichenitza.jpg"><div class="overlay"><h3>CHICHEN ITZA</h3></div></a>
+    <a class="card" href="Locations/petra.html"><img src="images/petra.jpg"><div class="overlay"><h3>PETRA</h3></div></a>
+    <a class="card" href="contact.html"><img src="images/info.png" width="100%"></a>
+</section>
+
+<section id="contacts" class="contact-section">
+    
+</section>
+
+<footer>
+    <div>
+        <a href="https://x.com/MrMarch1175494?t=FMEvQNxqecXilyMnwAZSSA&s=35"><img src="images/twitter.png"></a>
+        <a href="https://www.linkedin.com"><img src="images/linkedin.png"></a>
+        <a href="https://www.instagram.com/rudrarajani_007?igsh=amFtd2pnNmV1MHpy"><img src="images/instagram.png"></a>
+        <a href="https://www.youtube.com"><img src="images/yt.png"></a>
+    </div>
+    
+    <p >Support here</p>
+</footer>
+<script>
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", function (e) {
+        const targetId = this.getAttribute("href");
+        if (targetId.length > 1) {
+            e.preventDefault();
+            document.querySelector(targetId).scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+    });
+});
+
+
+const navbar = document.querySelector("nav");
+
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 80) {
+        navbar.style.background = "rgba(255,255,255,0.98)";
+        navbar.style.boxShadow = "0 2px 10px rgba(0,0,0,0.2)";
+    } else {
+        navbar.style.background = "rgba(255,255,255,0.95)";
+        navbar.style.boxShadow = "none";
+    }
+});
+/* make glow when you working on page */
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll", () => {
+    let current = "";
+
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (scrollY >= sectionTop) {
+            current = section.getAttribute("id");
+        }
+    });
+
+    navLinks.forEach(link => {
+        link.style.color = "#333";
+        if (link.getAttribute("href") === "#" + current) {
+            link.style.color = "#03a9f4";
+        }
+    });
+});
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,460 @@
+<html>
+    <head>
+	<style>
+/* 1. FONT & BASE STYLES */
+/* Playfair Display for dramatic titles, Montserrat for clean body text */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap');
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: #222;
+    background-color: #f0f8ff; /* Light, airy sky blue background */
+    margin: 0;
+    padding-top: 60px; 
+}
+
+/* 2. HEADER AND NAVIGATION ELEMENTS */
+.logo { 
+    position: absolute;
+    top: 25px;
+    left: 4%;
+    z-index: 10;
+    color: #fff; 
+    text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.9);
+    font-size: 14px;
+}
+.logo h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 2px;
+}
+.home a { 
+    position: absolute;
+    top: 20px;
+    right: 4%;
+    z-index: 10;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #222;
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    text-transform: uppercase;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: background-color 0.3s, color 0.3s;
+}
+.home a:hover {
+    background-color: #00BFFF; /* Sky Blue Accent */
+    color: white;
+}
+
+/* 3. SLIDER AND MAIN TITLE OVERLAY */
+.container {
+    position: relative; 
+    width: 100%;
+    margin-bottom: 50px;
+}
+.container iframe {
+    display: block;
+    width: 100%;
+    height: 80vh; 
+    min-height: 450px;
+    border: none;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+}
+.text-block { 
+    position: absolute;
+    top: 75%; 
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: 1000px;
+    
+    /* White/Stone Look with Coastal Blur */
+    background-color: rgba(255, 255, 255, 0.2); 
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    
+    color: white;
+    padding: 30px 40px;
+    border-radius: 12px;
+    border-left: 5px solid #CD7F32; /* Bronze/Gold accent on the side */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+.text-block h3 {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-top: 0;
+    color: #00BFFF; /* Sky Blue Accent */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+.text-block p {
+    font-size: 17px;
+    line-height: 1.7;
+    text-align: center;
+    font-weight: 300;
+    margin-bottom: 0;
+}
+
+/* 4. MAIN LAYOUT: TWO COLUMN STRUCTURE (Flexbox) */
+.main-content-wrapper {
+    display: flex;
+    width: 92%;
+    max-width: 1300px;
+    margin: -30px auto 50px;
+    padding: 20px 0;
+    gap: 30px; 
+}
+
+/* Sidebar Columns (Map and Info) */
+.sidebar {
+    width: 30%;
+    min-width: 280px;
+    padding: 10px 0;
+    position: sticky;
+    top: 80px; 
+    align-self: flex-start;
+}
+
+.mapblock, .infoblock { 
+    position: static; 
+    background-color: #fff;
+    color: #333;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+.infoblock {
+    border-top: 5px solid #00BFFF; /* Sky Blue Accent */
+}
+.mapblock {
+    border-top: 5px solid #CD7F32; /* Bronze Accent */
+}
+
+
+.mapblock h2, .infoblock h1 {
+    font-family: 'Playfair Display', serif;
+    color: #00BFFF; /* Sky Blue for Titles */
+    font-size: 24px;
+    text-align: center;
+    border-bottom: 2px solid #CD7F32; /* Bronze line separator */
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+.mapblock iframe {
+    display: block;
+    width: 100%;
+    height: 300px;
+    border-radius: 5px;
+}
+.infoblock a {
+    color: #555;
+    display: block;
+    padding: 8px 0;
+    margin: 5px 0;
+    border-radius: 4px;
+    text-decoration: none;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+.infoblock a:hover {
+    color: #00BFFF;
+    background-color: #e6f9ff; /* Very light blue hover */
+    border-color: #00BFFF;
+}
+.infoblock h1.travel-title {
+    color: #222;
+    font-size: 20px;
+    margin-top: 25px;
+}
+
+
+/* 5. MAIN CONTENT BLOCK (Article Text) */
+.text-block1 { 
+    width: 70%; 
+    min-width: 300px;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.text-block1 h2 {
+    font-family: 'Playfair Display', serif;
+    color: #00BFFF; /* Sky Blue for Section Titles */
+    border-left: 5px solid #CD7F32; /* Bronze accent bar */
+    padding-left: 15px;
+    margin-top: 40px;
+    margin-bottom: 15px;
+    font-weight: 700;
+    font-size: 28px;
+}
+.text-block1 h2:first-child {
+    margin-top: 0;
+}
+.text-block1 p {
+    line-height: 1.8;
+    text-align: justify;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+/* 6. FACT TABLE STYLING */
+table {
+    width: 100%;
+    margin: 30px 0;
+    border-collapse: collapse;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+th {
+    text-align: left;
+    background-color: #CD7F32; /* Bronze Header */
+    color: white;
+    font-weight: 700;
+    padding: 12px 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    background-color: #f9f9f9;
+}
+tr:nth-child(even) td {
+    background-color: #f3f3f3; 
+}
+tr:last-child td {
+    border-bottom: none;
+}
+/* Styling for inner italics/color in table */
+table i {
+    color: #00BFFF;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+}
+
+/* 7. TICKETING/PRICE SECTION */
+.ticketing-section {
+    padding: 25px;
+    background: #e6f9ff; /* Very pale blue background for ticket info */
+    border: 1px solid #00BFFF;
+    border-radius: 8px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+.ticketing-section h2 {
+    font-family: 'Playfair Display', serif;
+    color: #00BFFF;
+    font-size: 24px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #CD7F32;
+}
+.price-details {
+    margin-bottom: 20px;
+}
+.price-details p {
+    margin: 5px 0;
+    line-height: 1.5;
+}
+.ticketing-section a {
+    display: block;
+    text-align: center;
+    color: #CD7F32;
+    font-weight: 700;
+    padding: 8px 0;
+    text-transform: uppercase;
+    text-decoration: underline;
+}
+.ticketing-section a:hover {
+    color: #00BFFF;
+}
+.ticketing-section ul {
+    list-style-type: none;
+    padding-left: 0;
+    line-height: 1.6;
+}
+.ticketing-section ul li {
+    padding-left: 15px;
+    position: relative;
+}
+.ticketing-section ul li:before {
+    content: "\2022"; 
+    color: #00BFFF;
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+
+/* 8. NEXT/PREVIOUS NAVIGATION BUTTONS */
+.nav-buttons {
+    text-align: right;
+    padding: 0 4% 50px;
+}
+.next {
+    background-color: #00BFFF; /* Sky Blue button */
+    color: white;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s;
+    letter-spacing: 1px;
+    font-size: 16px;
+}
+.next:hover {
+    background-color: #CD7F32;
+    color: white;
+    box-shadow: 0 0 10px rgba(0, 191, 255, 0.7);
+}
+
+/* 9. MEDIA QUERY (RESPONSIVENESS) */
+@media (max-width: 992px) {
+    .main-content-wrapper {
+        flex-direction: column; 
+        margin-top: 20px;
+    }
+    .text-block1 {
+        order: 1; 
+        width: auto;
+        margin-bottom: 30px;
+    }
+    .sidebar {
+        order: 2;
+        width: 100%;
+        position: static; 
+    }
+    .text-block {
+        width: 90%;
+    }
+    .text-block h3 {
+        font-size: 30px;
+    }
+}
+	</style>
+		</head>
+
+    
+    <body>
+	<div class="logo"><h1>7 W TOURISM</h1></div>
+<div class="container">
+    <iframe src="Slider Images\christredeemersliderimage.html" title="Christ the Redeemer Image Slider"></iframe>
+    
+    <div class="home"><a href="..\index.html">HOME</a></div>
+    
+    <div class="text-block">
+        <h3>CHRIST THE REDEEMER</h3>
+        <p>Christ the Redeemer is an Art Deco statue of Jesus Christ in Rio de Janeiro, Brazil, built between 1922 and 1931. It is the largest ancient amphitheatre ever built, and is still the largest standing amphitheatre in the world today, despite its age. </p>
+    </div>
+</div>
+
+<div class="main-content-wrapper">
+
+    <div class="sidebar">
+        
+        <div class="infoblock">
+            <h1>More Information</h1>
+            <p><a href="http://visit.rio/en/que_fazer/christtheredeemer/" target="_blank">Official Website</a><br>
+            <a href="https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)" target="_blank">Wikipedia</a><br></p>
+            
+            <h1 class="travel-title">TRAVELLING & HOTELS</h1>
+            <p>
+            <a href="https://www.booking.com/landmark/br/christ-the-redeemer.html" target="_blank">Book on Booking.com</a><br>
+            <a href="https://www.tripadvisor.in/HotelsNear-g303506-d554128-Corcovado_Christ_the_Redeemer-Rio_de_Janeiro_State_of_Rio_de_Janeiro.html" target="_blank">Trip Advisor Hotels</a><br>
+            <a href="https://www.expedia.co.in/Christ-The-Redeemer-Hotels.0-l502459-0.Travel-Guide-Filter-Hotels" target="_blank">Expedia</a>
+            </p>
+        </div>
+
+        <div class="mapblock">
+            <h2>MAP LOCATION</h2>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3673.9541404674333!2d-43.21267588577662!3d-22.95191598498892!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x997fd5984aa13f%3A0x9dc984d7019502de!2sChrist%20the%20Redeemer!5e0!3m2!1sen!2sin!4v1627811438505!5m2!1sen!2sin" 
+            style="border:0;" allowfullscreen="" loading="lazy" title="Map Location of Christ the Redeemer"></iframe>
+        </div>
+    </div> <div class="text-block1">
+        
+        <h2>Introduction</h2>
+		<p>In the top of the mountain is installed Christ the Redeemer, one of the most wanted touristic sides of Rio de Janeiro. Biggest and most famous scripture Art Deco of the world, the Christ statue started to be planned in 1921 and it was developed by the engineer Heitor da Silva Costa over 5 years of job, from 1926 to 1931, the opening year of the monument.</p>
+        <p>It's located at Parque Nacional da Tijuca, 710 meter above the sea level, where anybody can appreciate one of the most beautiful views of the city. Over all 220 steps that lead to the famous statue feet, it was elected one of the Seven Wonders of the World made by formal voting in 2007 by the Swiss Institution New 7 Wonders Foundation.</p>
+
+        <h2>Origin</h2>
+		<p>Its origins date to just after World War I, when some Brazilians feared a "tide of godlessness". They proposed a statue, which was ultimately designed by Heitor da Silva Costa, Carlos Oswald, and Paul Landowski. Construction began in 1926 and was completed five years later.</p>
+		
+        <h2>Construction</h2>
+		<p>The monument stands 98 feet (30 meters) tall—not including its base, which is about 26 feet (8 meters) high—and its outstretched arms span 92 feet (28 meters). It is the largest Art Deco sculpture in the world. Christ the Redeemer is made of reinforced concrete and is covered in approximately six million tiles. It was created by French sculptor Paul Landowski and built by Brazilian engineer Heitor da Silva Costa, in collaboration with French engineer Albert Caquot. Romanian sculptor Gheorghe Leonida fashioned the face.</p>
+		
+        <h2>History</h2>
+		<p>In the 1850s the Vincentian priest Pedro Maria Boss suggested placing a Christian monument on Mount Corcovado to honour Isabel, princess regent of Brazil and the daughter of Emperor Pedro II, although the project was never approved. In 1921 the Roman Catholic archdiocese of Rio de Janeiro proposed that a statue of Christ be built on the 2,310-foot (704-metre) summit, which, because of its commanding height, would make it visible from anywhere in Rio. Citizens petitioned Pres. Epitacio Pessoa to allow the construction of the statue on Mount Corcovado.</p>
+        <p>Permission was granted, and the foundation stone of the base was ceremonially laid on April 4, 1922—to commemorate the centennial on that day of Brazil's independence from Portugal—although the monument's final design had not yet been chosen. That same year a competition was held to find a designer, and the Brazilian engineer Heitor da Silva Costa was chosen on the basis of his sketches of a figure of Christ holding a cross in his right hand and the world in his left. In collaboration with Brazilian artist Carlos Oswald, Silva Costa later amended the plan; Oswald has been credited with the idea for the figure's standing pose with arms spread wide. The French sculptor Paul Landowski, who collaborated with Silva Costa on the final design, has been credited as the primary designer of the figure's head and hands. Funds were raised privately, principally by the church. Under Silva Costa’s supervision, construction began in 1926 and continued for five years. During that time materials and workers were transported to the summit via railway. After its completion, the statue was dedicated on October 12, 1931.</p>
+				
+        <table>
+			<tbody>
+                <tr><th>Location</th><td>Corcovado mountain, Rio de Janeiro, Brazil</td></tr>
+                <tr><th>Year of Construction</th><td>4 April 1922 - 12 October 1931</td></tr>
+                <tr><th>Built By</th><td>Designed by sculptor <i>Paul Landowski</i> and built by engineer <i>Heitor da Silva Costa</i> in collaboration with <i>Albert Caquot</i>. Sculptor <i>Gheorghe Leonida</i> created the face</td></tr>
+                <tr><th>Characteristics</th><td>Width: 28 metres (92 ft)<br>Height: 30 metres (98 ft), 38 metres (125 ft) with its pedestal</td></tr>
+                <tr><th>Significance</th><td>One of the Seven Wonders of the World</td></tr>
+			</tbody>
+		</table>
+		
+        <h2>Modes of Transportation</h2>
+		<p>The monument is accessible by train, van or car.</p>
+        <p>To get into the monument, there's a nice ride by train that, during 20 minutes, it crosses Mata Atlantica until Corcovado's top. Making an easy access to the visitants, three panoramic elevators and four escalators were built. The visual is amazing; it makes an unmissable programme for those that visit the city.</p>
+        
+        <div class="ticketing-section">
+            <h2>How to Visit (Price)</h2>
+            <p class="price-details">
+                From 2016, July 1, all tickets of Corcovado tram have an appointment. The box office of Corcovado Tram is not selling tickets for the same day. The box office will work only for the exchange of customer vouchers to buy tickets in advance online, APP or at points of accredited sales.
+            </p>
+            
+            <h3>Train Prices:</h3>
+            <p class="price-details">
+                High season **R$ 83,50**<br>
+                Low season **R$ 68,50**<br>
+                Kids (6 to 11 years old) **R$ 52**<br>
+                Seniors over 60 years, Brazilians and foreigners residing in Brazil, **R$ 26**<br>
+                Kids till 5 years old do not pay, provided it is in the lap of the responsible person.
+            </p>
+            
+            <h3>Van Prices:</h3>
+            <p class="price-details">
+                <b>Largo do Machado and Praca do Lido:</b><br>
+                High season/weekends/holidays **R$ 81,50** | Low season/week days **R$ 66,50**<br>
+                Children (5 to 11 years old) **R$ 51,50**<br>
+                Seniors over 60 years **R$ 43**.<br>
+            </p>
+            
+            <p class="price-details">
+                <b>Paineiras:</b><br>
+                Adults High season **R$ 48,50** | Low season **R$ 33,50**<br>
+                Children (6 to 11 years old) **R$ 17**.<br>
+                Seniors over 60 years **R$ 8**.<br>
+            </p>
+            
+            <p class="price-details">
+                <b>Barra da Tijuca:</b><br>
+                Adults High season **R$ 110,50** | Low season **R$ 95,50**<br>
+                Children (6 to 11 years old) **R$ 80,50**.<br>
+                Seniors over 60 years **R$ 72**.<br>
+            </p>
+            
+            <a href="http://visit.rio/en/que_fazer/christtheredeemer/" target="_blank">>> Know more about Van and Train Schedules <<</a>
+        </div>
+						
+    </div> </div> <div class="nav-buttons">
+    <a href="wallofchina.html" class="next">Next Location → </a>
+</div>
+
+</body>
+</html>

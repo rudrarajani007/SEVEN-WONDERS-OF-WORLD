@@ -1,0 +1,404 @@
+<html>
+    <head>
+	<style>
+/* 1. FONT & BASE STYLES */
+/* Playfair Display for dramatic titles, Montserrat for clean body text */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap');
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: #222;
+    background-color: #f8f5f1; /* Light, dusty beige background */
+    margin: 0;
+    padding-top: 60px; 
+}
+
+/* 2. HEADER AND NAVIGATION ELEMENTS */
+.logo { 
+    position: absolute;
+    top: 25px;
+    left: 4%;
+    z-index: 10;
+    color: #fff; 
+    text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.9);
+    font-size: 14px;
+}
+.logo h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 2px;
+}
+.home a { 
+    position: absolute;
+    top: 20px;
+    right: 4%;
+    z-index: 10;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #222;
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    text-transform: uppercase;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: background-color 0.3s, color 0.3s;
+}
+.home a:hover {
+    background-color: #d4af37; /* Imperial Gold Accent */
+    color: white;
+}
+
+/* 3. SLIDER AND MAIN TITLE OVERLAY */
+.container {
+    position: relative; 
+    width: 100%;
+    margin-bottom: 50px;
+}
+.container iframe {
+    display: block;
+    width: 100%;
+    height: 80vh; 
+    min-height: 450px;
+    border: none;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+}
+.text-block { 
+    position: absolute;
+    top: 75%; 
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: 1000px;
+    
+    /* Dark Stone Overlay */
+    background-color: rgba(51, 63, 72, 0.7); /* Deep Slate Gray/Blue */
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    
+    color: white;
+    padding: 30px 40px;
+    border-radius: 8px;
+    border-top: 5px solid #d4af37; /* Gold accent line */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+.text-block h3 {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-top: 0;
+    color: #d4af37; /* Imperial Gold Accent */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+.text-block p {
+    font-size: 17px;
+    line-height: 1.7;
+    text-align: center;
+    font-weight: 300;
+    margin-bottom: 0;
+}
+
+/* 4. MAIN LAYOUT: TWO COLUMN STRUCTURE (Flexbox) */
+.main-content-wrapper {
+    display: flex;
+    width: 92%;
+    max-width: 1300px;
+    margin: -30px auto 50px;
+    padding: 20px 0;
+    gap: 30px; 
+}
+
+/* Sidebar Columns (Map and Info) */
+.sidebar {
+    width: 30%;
+    min-width: 280px;
+    padding: 10px 0;
+    position: sticky;
+    top: 80px; 
+    align-self: flex-start;
+}
+
+.mapblock, .infoblock { 
+    position: static; 
+    background-color: #fff;
+    color: #333;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+.infoblock {
+    border-top: 5px solid #333f48; /* Slate Gray Accent */
+}
+.mapblock {
+    border-top: 5px solid #d4af37; /* Gold Accent */
+}
+
+
+.mapblock h2, .infoblock h1 {
+    font-family: 'Playfair Display', serif;
+    color: #333f48; /* Slate Gray for Titles */
+    font-size: 24px;
+    text-align: center;
+    border-bottom: 2px solid #d4af37; /* Gold line separator */
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+.mapblock iframe {
+    display: block;
+    width: 100%;
+    height: 300px;
+    border-radius: 5px;
+}
+.infoblock a {
+    color: #555;
+    display: block;
+    padding: 8px 0;
+    margin: 5px 0;
+    border-radius: 4px;
+    text-decoration: none;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+.infoblock a:hover {
+    color: #d4af37;
+    background-color: #f7f3e8;
+    border-color: #d4af37;
+}
+.infoblock h1.travel-title {
+    color: #222;
+    font-size: 20px;
+    margin-top: 25px;
+}
+
+
+/* 5. MAIN CONTENT BLOCK (Article Text) */
+.text-block1 { 
+    width: 70%; 
+    min-width: 300px;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.text-block1 h2 {
+    font-family: 'Playfair Display', serif;
+    color: #333f48; /* Slate Gray for Section Titles */
+    border-left: 5px solid #d4af37; /* Gold accent bar */
+    padding-left: 15px;
+    margin-top: 40px;
+    margin-bottom: 15px;
+    font-weight: 700;
+    font-size: 28px;
+}
+.text-block1 h2:first-child {
+    margin-top: 0;
+}
+.text-block1 p {
+    line-height: 1.8;
+    text-align: justify;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+/* List Styling (used in the structure and regions section) */
+.text-block1 ul, .text-block1 ol {
+    padding-left: 25px;
+    margin-bottom: 15px;
+}
+.text-block1 ul li, .text-block1 ol li {
+    line-height: 1.6;
+    margin-bottom: 5px;
+}
+
+/* 6. FACT TABLE STYLING */
+table {
+    width: 100%;
+    margin: 30px 0;
+    border-collapse: collapse;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+th {
+    text-align: left;
+    background-color: #333f48; /* Slate Gray Header */
+    color: #d4af37; /* Imperial Gold Text */
+    font-weight: 700;
+    padding: 12px 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    background-color: #f9f9f9;
+}
+tr:nth-child(even) td {
+    background-color: #f3f3f3; 
+}
+tr:last-child td {
+    border-bottom: none;
+}
+/* Styling the inner lists in the table body */
+table ol {
+    margin: 0;
+    padding-left: 20px;
+    list-style-type: decimal;
+}
+table ol li {
+    margin-bottom: 5px;
+}
+
+/* 7. NEXT/PREVIOUS NAVIGATION BUTTONS */
+.nav-buttons {
+    text-align: right;
+    padding: 0 4% 50px;
+}
+.next {
+    background-color: #d4af37; /* Gold button */
+    color: #333f48;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s;
+    letter-spacing: 1px;
+    font-size: 16px;
+}
+.next:hover {
+    background-color: #333f48;
+    color: white;
+    box-shadow: 0 0 10px rgba(51, 63, 72, 0.7);
+}
+
+/* 8. MEDIA QUERY (RESPONSIVENESS) */
+@media (max-width: 992px) {
+    .main-content-wrapper {
+        flex-direction: column; 
+        margin-top: 20px;
+    }
+    .text-block1 {
+        order: 1; 
+        width: auto;
+        margin-bottom: 30px;
+    }
+    .sidebar {
+        order: 2;
+        width: 100%;
+        position: static; 
+    }
+    .text-block {
+        width: 90%;
+    }
+    .text-block h3 {
+        font-size: 30px;
+    }
+}
+	</style>
+		</head>
+
+    
+    <body>
+	<div class="logo"><h1>7 W TOURISM</h1></div>
+<div class="container">
+    <iframe src="Slider Images\wallofchinasliderimage.html" title="Great Wall of China Image Slider"></iframe>
+    
+    <div class="home"><a href="..\index.html">HOME</a></div>
+    
+    <div class="text-block">
+        <h3>GREAT WALL OF CHINA</h3>
+        <p>The Great Wall of China is a series of fortifications that were built across the historical northern borders of ancient Chinese states and Imperial China as protection against various nomadic groups from the Eurasian Steppe. Several walls were built from as early as the 7th century BC, with selective stretches later joined together by Qin Shi Huang (220-206 BC), the first emperor of China. Little of the Qin wall remains.</p>
+    </div>
+</div>
+
+<div class="main-content-wrapper">
+
+    <div class="sidebar">
+        
+        <div class="mapblock">
+            <h2>MAP LOCATION</h2>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3036.9587739884196!2d116.56818621489512!3d40.43191176264091!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x35f121d7687f2ccf%3A0xd040259b950522df!2sGreat%20Wall%20of%20China!5e0!3m2!1sen!2sin!4v1627800020078!5m2!1sen!2sin" 
+            style="border:0;" allowfullscreen="" loading="lazy" title="Map Location of Great Wall of China"></iframe>
+        </div>
+
+        <div class="infoblock">
+            <h1>More Information</h1>
+            <p><a href="https://www.great-wallofchina.com/" target="_blank">Official Website</a><br>
+            <a href="https://en.wikipedia.org/wiki/Great_Wall_of_China" target="_blank">Wikipedia</a><br></p>
+            
+            <h1 class="travel-title">TRAVELLING & HOTELS</h1>
+            <p>
+            <a href="https://www.booking.com/landmark/cn/great-wall-of-china.html" target="_blank">Book on Booking.com</a><br>
+            <a href="https://www.expedia.co.in/Great-Wall-Of-China-Hotels.0-l6126871-0.Travel-Guide-Filter-Hotels" target="_blank">Book on Expedia</a><br>
+            <a href="https://www.tripadvisor.in/HotelsNear-g294212-d311505-The_Great_Wall_at_Badaling-Beijing.html" target="_blank">Trip Advisor Hotels</a>
+            </p>
+        </div>
+    </div> <div class="text-block1">
+        
+        <h2>Introduction</h2>
+		<p>With construction history dating back to 7th century BC, the Great Wall of China stretches up to 21,196 kilometres and is an unforeseen series of fortifications built across China's borders to mark territories. The most well-made parts of the wall are ideal for hiking through lush valleys, snow-capped mountains and a variety of other landscapes. To walk on its historic bricks that were once an ancient battle site, tourists visit its fully restored sections in Beijing and Mutianyu.</p>
+
+        <h2>Why was the Great Wall of China built?</h2>
+		<p>The Great Wall of China was built as a military defensive line to defend the invasions from some northern nomadic nations. Apart from the function of defense, the wall also boosted the economy, as well as promoted the culture exchange and national integration of different nations at its two sides. In today's era, it is a part of 7 wonders of world for Tourism.</p>
+
+
+        <h2>The Great Wall's Structure - Walls, Watchtowers, Fortresses</h2>
+		<p>The Great Wall of China was not just a wall. It was an integrated military defensive system with watchtowers for surveillance, fortresses for command posts and logistics, beacon towers for communications, etc.</p>
+        <p>In the Ming Dynasty (1368-1644), the Great Wall was reconstructed to be stronger and more sophisticated, due to better construction techniques being developed.</p>
+        <ul>
+            <li><b>The wall body</b> : The Ming Great Wall usually had battlements 1.8 meters (6 feet) high with loopholes and crenels, and parapet walls 1.2 meters (4 feet) high.</li>
+            <li><b>Flanking towers</b> : Every 500 meters or less (1,640 feet) on the Great Wall there was a flanking tower allowing defenders to shoot arrows at attackers at the face of the wall.</li>
+            <li><b>Fortresses</b> were built at important/vulnerable access points (passes), such as Shanhai Pass Fortress, Juyong Pass Fortress, and Jiayu Pass Fortress. There were many archery windows and gates on the forts. The fortress gatehouses were the strongest and most impregnable structures on the Great Wall.</li>
+        </ul>
+
+        <h2>Why You Should Visit The Great Wall</h2>
+		<p>"Greatest Human Feat in History": The Great Wall is the building project with the longest duration and greatest cost in human lives, blood, sweat and tears. It deserves its place among "the New Seven Wonders of the World" and the UNESCO World Heritage Sites.</p>
+        <ol>
+            <li>With a total length of 21,196.18 km (13,170.70 miles), equal to half the length of the Equator, the Great Wall of China is the longest feat of human engineering.</li>
+            <li>In the main today's wall comprises relics from the Ming Dynasty (1368 - 1644), measuring 8,851.8 km (5,500 miles).</li>
+            <li>The average height of the walls is 6 to 7 meters (20 to 23 feet), and the highest is 14 meters (46 feet ).</li>
+            <li>The altitudes of the walls vary - the highest point is the Huanglouyuan in the northwest suburb of Beijing, with an elevation of 1,439.3 meters (4,722 feet), while the lowest point is at Laolongtou in Hebei, just above the sea level.</li>
+            <li>The average width is 6.5 meters (21.3 feet).</li>
+            <li>The Great Wall is about 2,700 years old.</li>
+            <li>More than 1,000, 000 laborers were recruited for the construction of this huge project.</li>
+            <li>Location: It spans across 15 regions in north China: Heilongjiang, Jilin, Liaoning, Inner Mongolia, Beijing, Tianjin, Hebei, Shandong, Henan, Shanxi, Shaanxi, Gansu, Ningxia, Qinghai, and Xinjiang.</li>
+            <li>1/3 of the walls have disappeared.</li>
+            <li>As a must-see in China, it attracts 50 million visitors every year, and had been visited by more than 460 state heads and VIPs from around the world.</li>
+        </ol>
+	
+        <table>
+			<tbody>
+                <tr><th>Location</th><td>Huairou District, China (then spread over northen part of China)</td></tr>
+                <tr><th>Year of Construction</th><td>771 BC - 1398</td></tr>
+                <tr><th>Built By</th><td><ol><li>Initiator: Kings of Western Zhou Dynasty (1046 - 771BC)
+                                 <li>King Wen of Chu (689 - 675BC in reign)
+                                 <li>Qin Shi Huang (259 - 210BC): the First Emperor of China
+                                 <li>Liu Che (156 - 87BC): Emperor Wu of Han Dynasty
+                                 <li>Zhu Yuanzhang (1328 - 1398): Emperor Hongwu of Ming Dynasty</ol></td></tr>
+                <tr><th>Spread Over</th><td>21,196 km (13,171 mi)</td></tr>
+                <tr><th>Significance</th><td>One of the Seven Wonders of the World</td></tr>
+			</tbody>
+		</table>
+		
+        <h2>Regions to Visit</h2>
+		<p>The official survey by the National Cultural Heritage Administration of China reveals that Inner Mongolia, Hebei, and Shanxi are the top three regions boasting the most Great Wall relics. The walls, crossing 26 degrees of longitude, and not machine-made, appear in totally diversified status and sceneries. Generally the walls in east China are kept in good condition, while those in the wild northwest have been heavily weathered or damaged.</p>
+		<p>Beijing, owning only 5.38% of all the wall relics throughout China, has the quintessence of the Ming Great Wall. The best-preserved and most-visited sections are generally within 130 km north of downtown Beijing.</p>
+		<ul>	
+            <li>First-time visitors to Beijing: <i>Badaling, or Mutianyu</i></li>
+            <li>Return visitors: <i>Juyongguan, or Simatai (with Gubei Water Town)</i></li>	
+            <li>Experienced hikers: <i>Jiankou (wild and dangerous)</i></li>		
+        </ul>
+						
+    </div> </div> <div class="nav-buttons">
+    <a href="chichenitza.html" class="next">Next Location → </a>
+</div>
+
+</body>
+</html>

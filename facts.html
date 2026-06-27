@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seven Wonders - Fun Facts & Comparison</title>
+
+    <style>
+/* 1. FONT & BASE STYLES */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap');
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: #222;
+    background-color: #f7f7f7; /* Light background */
+    margin: 0;
+    padding-top: 20px; 
+}
+
+/* 2. HEADER AND NAVIGATION (Simple, centered for a facts page) */
+.header-bar {
+    width: 90%;
+    max-width: 1300px;
+    margin: 0 auto 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #D4AF37; /* Gold separator */
+    text-align: center;
+}
+.header-bar h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: #333;
+    margin: 10px 0 5px 0;
+}
+.header-bar a.home-link { 
+    display: inline-block;
+    background-color: #34495E; /* Stone/Black accent */
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: background-color 0.3s;
+}
+.header-bar a.home-link:hover {
+    background-color: #D4AF37; /* Gold hover */
+    color: #333;
+}
+
+/* 3. MAIN LAYOUT: Two Section Structure (Flexbox) */
+.main-content-wrapper {
+    display: flex;
+    width: 92%;
+    max-width: 1300px;
+    margin: 0 auto 50px;
+    gap: 30px; 
+}
+
+/* 4. COMPARISON TABLE (Takes up the wider space) */
+.comparison-section { 
+    width: 65%;
+    min-width: 400px;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border-top: 5px solid #34495E;
+    align-self: flex-start;
+}
+.comparison-section h2 {
+    font-family: 'Playfair Display', serif;
+    color: #34495E;
+    font-size: 28px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #D4AF37;
+    padding-bottom: 10px;
+}
+.comparison-section table {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.comparison-section th {
+    text-align: left;
+    background-color: #34495E; /* Dark Header */
+    color: #D4AF37; /* Gold Text */
+    font-weight: 700;
+    padding: 12px 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+.comparison-section td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    background-color: #fff;
+    font-size: 14px;
+}
+.comparison-section tr:nth-child(even) td {
+    background-color: #f9f9f9; 
+}
+
+/* 5. FUN FACTS (Sidebar) */
+.fun-facts-section {
+    width: 35%;
+    min-width: 280px;
+    padding: 10px 0;
+    align-self: flex-start;
+}
+.fun-facts-section h2 {
+    font-family: 'Playfair Display', serif;
+    color: #D4AF37; /* Gold Title */
+    font-size: 28px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+.fact-card {
+    background: #ffffff;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid #D4AF37;
+}
+.fact-card h3 {
+    font-family: 'Montserrat', sans-serif;
+    color: #34495E; /* Stone/Black title */
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+.fact-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* 6. MEDIA QUERY (RESPONSIVENESS) */
+@media (max-width: 992px) {
+    .main-content-wrapper {
+        flex-direction: column; 
+    }
+    .comparison-section, .fun-facts-section {
+        width: 95%; /* Takes full width on mobile */
+        min-width: auto;
+        margin: 0 auto 30px;
+        order: initial;
+    }
+}
+    </style>
+</head>
+<body>
+
+<div class="header-bar">
+    <a href="index.html" class="home-link">← BACK TO HOME</a>
+    <h1>Seven Wonders: Facts & Comparison</h1>
+</div>
+
+<div class="main-content-wrapper">
+
+    <div class="comparison-section">
+        <h2>7 Wonders Comparison Table</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Wonder</th>
+                    <th>Location</th>
+                    <th>Main Builder / Influence</th>
+                    <th>Date Completed</th>
+                    <th>Unique Fact</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>**Taj Mahal**</td>
+                    <td>Agra, India</td>
+                    <td>Mughal Emperor Shah Jahan</td>
+                    <td>c. 1648 AD</td>
+                    <td>The white marble appears to change color throughout the day under different lighting conditions.</td>
+                </tr>
+                <tr>
+                    <td>**Machu Picchu**</td>
+                    <td>Urubamba Province, Peru</td>
+                    <td>Inca Emperor Pachacuti</td>
+                    <td>c. 1450 AD</td>
+                    <td>It was built without the use of wheels or iron tools and remained hidden from the Spanish conquistadors.</td>
+                </tr>
+                <tr>
+                    <td>**Colosseum**</td>
+                    <td>Rome, Italy</td>
+                    <td>Emperors Vespasian and Titus</td>
+                    <td>c. 80 AD</td>
+                    <td>It could seat around 50,000 spectators and hosted spectacles like mock naval battles (naumachiae).</td>
+                </tr>
+                <tr>
+                    <td>**Christ the Redeemer**</td>
+                    <td>Rio de Janeiro, Brazil</td>
+                    <td>Heitor da Silva Costa & Paul Landowski</td>
+                    <td>October 12, 1931</td>
+                    <td>It is the largest Art Deco sculpture in the world, standing 98 feet high, with arms stretching 92 feet wide.</td>
+                </tr>
+                <tr>
+                    <td>**Great Wall of China**</td>
+                    <td>Northern China</td>
+                    <td>Various states/Ming Dynasty</td>
+                    <td>Started 7th century BC – finished 1644 AD</td>
+                    <td>It is a series of walls over 13,000 miles long and served more as political propaganda than a perfect defense line.</td>
+                </tr>
+                <tr>
+                    <td>**Chichén Itzá**</td>
+                    <td>Yucatán, Mexico</td>
+                    <td>Maya-Toltec civilization</td>
+                    <td>c. 600 CE</td>
+                    <td>Its main pyramid (El Castillo) has 365 steps, representing the days of the solar year.</td>
+                </tr>
+                <tr>
+                    <td>**Petra**</td>
+                    <td>Ma'an, Jordan</td>
+                    <td>The Nabataeans (Arab tribe)</td>
+                    <td>c. 100 BC</td>
+                    <td>The city was carved directly into pink sandstone cliffs and was famously nicknamed the "Lost City" after its rediscovery in 1812.</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <div class="fun-facts-section">
+        <h2>Did You Know?</h2>
+
+        <div class="fact-card">
+            <h3>The Longest Build</h3>
+            <p>The construction of the Great Wall of China took approximately 2,000 years to finish, spanning from the 7th century BC until the Ming Dynasty.</p>
+        </div>
+        
+        <div class="fact-card">
+            <h3>Hidden Tomb</h3>
+            <p>The sarcophagi (tombs) visible inside the Taj Mahal are actually empty. The real burials of Shah Jahan and Mumtaz Mahal are in a simpler tomb one level below ground.</p>
+        </div>
+        
+        <div class="fact-card">
+            <h3>Still Unexplored</h3>
+            <p>Approximately four-fifths (80%) of the ancient city of Petra remains underground and undiscovered by archaeologists.</p>
+        </div>
+
+        <div class="fact-card">
+            <h3>Ancient Wonders</h3>
+            <p>The list of the "Seven Wonders" originated in ancient Greece, where the number seven was chosen because it represented perfection and plenty.</p>
+        </div>
+        
+        <div class="fact-card">
+            <h3>Superstar Gladiators</h3>
+            <p>In Ancient Rome, some gladiators who fought at the Colosseum were considered superstars who had their own fanbase.</p>
+        </div>
+
+        <div class="fact-card">
+            <h3>French Face</h3>
+            <p>While the statue of Christ the Redeemer stands in Brazil, the face was actually sculpted in France by Gheorghe Leonida, and it took him five years to complete.</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

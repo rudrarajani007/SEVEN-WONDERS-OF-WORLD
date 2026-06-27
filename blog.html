@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Seven Wonders Blog</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:url("images/img-5.jpg") no-repeat center/cover;
+    color:white;
+}
+
+/* Navbar */
+.navbar{
+    background:rgba(0,0,0,0.75);
+    padding:15px;
+    text-align:center;
+}
+.navbar a{
+    color:white;
+    padding:12px 20px;
+    text-decoration:none;
+    font-size:18px;
+}
+.navbar a:hover{
+    background:gold;
+    color:black;
+}
+
+/* Page Heading */
+h1{
+    text-align:center;
+    margin:30px 0;
+    text-shadow:0 0 10px black;
+}
+
+/* Blog Grid */
+.blog-container{
+    width:92%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+    padding-bottom:50px;
+}
+
+/* Blog Card */
+.blog-card{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(10px);
+    border-radius:12px;
+    padding:18px;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+    transition:0.3s;
+}
+.blog-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 0 25px gold;
+}
+
+.blog-card img{
+    width:100%;
+    height:190px;
+    border-radius:10px;
+    object-fit:cover;
+}
+
+/* Tag */
+.tag{
+    display:inline-block;
+    background:gold;
+    color:black;
+    padding:3px 8px;
+    font-size:12px;
+    border-radius:4px;
+    margin-top:10px;
+}
+
+/* Text */
+.blog-title{
+    font-size:22px;
+    margin:10px 0 5px;
+    color:gold;
+}
+.blog-meta{
+    font-size:13px;
+    opacity:0.8;
+}
+.blog-desc{
+    font-size:15px;
+    margin-top:10px;
+    line-height:1.5;
+}
+
+/* Button */
+.read-more{
+    display:inline-block;
+    margin-top:12px;
+    background:gold;
+    color:black;
+    padding:8px 15px;
+    border-radius:6px;
+    font-weight:bold;
+    cursor:pointer;
+    text-decoration:none;
+}
+.read-more:hover{
+    background:white;
+}
+
+/* Modal */
+.modal{
+    display:none;
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.75);
+}
+.modal-content{
+    background:#111;
+    width:65%;
+    margin:8% auto;
+    padding:25px;
+    border-radius:10px;
+}
+.close{
+    float:right;
+    font-size:22px;
+    cursor:pointer;
+    color:gold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<div class="navbar">
+    <a href="index.html">Home</a>
+    <a href="Virtual tour.html">Virtual Tour</a>
+    <a href="project form.html">Booking</a>
+    <a href="facts.html">facts</a>
+</div>
+
+<h1>Seven Wonders – Blog & Articles</h1>
+
+<div class="blog-container">
+
+<!-- Taj Mahal -->
+<div class="blog-card">
+    <img src="images/taj.jpg">
+    <span class="tag">History</span>
+    <div class="blog-title">Taj Mahal – Symbol of Love</div>
+    <div class="blog-meta">By Admin | 12 March 2025</div>
+    <div class="blog-desc">The Taj Mahal is a white marble mausoleum built by Shah Jahan.</div>
+    <a class="read-more" onclick="openModal('taj')">Read More</a>
+</div>
+
+<!-- Machu Picchu -->
+<div class="blog-card">
+    <img src="images/machupichu.jpg">
+    <span class="tag">Culture</span>
+    <div class="blog-title">Machu Picchu – Lost Inca City</div>
+    <div class="blog-meta">By Admin | 15 March 2025</div>
+    <div class="blog-desc">A 15th-century Inca citadel located in the Andes Mountains.</div>
+    <a class="read-more" onclick="openModal('machu')">Read More</a>
+</div>
+
+<!-- Great Wall -->
+<div class="blog-card">
+    <img src="images/chinawall.jpg">
+    <span class="tag">Architecture</span>
+    <div class="blog-title">Great Wall of China</div>
+    <div class="blog-meta">By Admin | 18 March 2025</div>
+    <div class="blog-desc">The Great Wall stretches over 21,000 km across China.</div>
+    <a class="read-more" onclick="openModal('wall')">Read More</a>
+</div>
+
+<!-- Petra -->
+<div class="blog-card">
+    <img src="images/petra.jpg">
+    <span class="tag">Architecture</span>
+    <div class="blog-title">Petra – Rose Red City</div>
+    <div class="blog-meta">By Admin | 20 March 2025</div>
+    <div class="blog-desc">An ancient city carved into pink sandstone cliffs in Jordan.</div>
+    <a class="read-more" onclick="openModal('petra')">Read More</a>
+</div>
+
+<!-- Christ the Redeemer -->
+<div class="blog-card">
+    <img src="images/jesus.jpg">
+    <span class="tag">Culture</span>
+    <div class="blog-title">Christ the Redeemer</div>
+    <div class="blog-meta">By Admin | 22 March 2025</div>
+    <div class="blog-desc">A massive statue of Jesus Christ overlooking Rio de Janeiro.</div>
+    <a class="read-more" onclick="openModal('christ')">Read More</a>
+</div>
+
+<!-- Colosseum -->
+<div class="blog-card">
+    <img src="images/colosseum.jpg">
+    <span class="tag">History</span>
+    <div class="blog-title">Colosseum of Rome</div>
+    <div class="blog-meta">By Admin | 24 March 2025</div>
+    <div class="blog-desc">An ancient amphitheatre used for gladiator battles.</div>
+    <a class="read-more" onclick="openModal('colosseum')">Read More</a>
+</div>
+
+<!-- Chichen Itza -->
+<div class="blog-card">
+    <img src="images/chichenitza.jpg">
+    <span class="tag">Science</span>
+    <div class="blog-title">Chichén Itzá – Maya Wonder</div>
+    <div class="blog-meta">By Admin | 26 March 2025</div>
+    <div class="blog-desc">A Mayan pyramid famous for astronomical precision.</div>
+    <a class="read-more" onclick="openModal('chichen')">Read More</a>
+</div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal" id="blogModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div id="modalText"></div>
+    </div>
+</div>
+
+<script>
+function openModal(type){
+    let text="";
+   if(type==="taj")
+    text="<h2>Taj Mahal</h2><p>Visiting the Taj Mahal in Agra feels like stepping into a postcard that suddenly comes to life. Built between 1632–1653 by Emperor Shah Jahan, this UNESCO World Heritage Site stands gracefully on the banks of the Yamuna River. As a traveler, the best time to visit is early morning when the marble glows softly and the crowd is still half asleep. The intricate carvings, grand dome, and perfect symmetry make you stop every few steps—mostly to admire and mostly to take photos. Expect long walks, security checks, and a lot of tourists posing creatively, but the experience is totally worth it. Local guides add interesting stories, nearby food stalls tempt you with Agra’s famous petha, and the calm view from Mehtab Bagh offers a perfect sunset moment. Comfortable shoes are a must, patience is your best travel companion, and your camera battery will be tested to its limits. By the end of the visit, you leave with unforgettable memories, tired feet, and a phone full of photos that will dominate your social media feed.</p>";
+    else if(type==="machu")
+    text="<h2>Machu Picchu</h2><p>Visiting Machu Picchu in Peru feels like discovering a hidden city above the clouds. Built in the 15th century by the Inca civilization, this UNESCO World Heritage Site is surrounded by dramatic mountains and misty views. Reaching the site itself is an adventure, whether by train or the famous Inca Trail that tests both stamina and patience. As you walk through the ancient stone structures, the engineering precision and mysterious history leave you amazed. The changing weather adds to the magic, with clouds rolling in and out like a natural special effect. Llamas casually roaming around act like they own the place, completely unfazed by tourists. By the end of the journey, you leave Machu Picchu with tired legs, breathtaking photos, and the feeling that some places are worth every step of the climb.</p>";
+    else if(type==="wall")
+    text="<h2>Great Wall of China</h2><p>Walking on the Great Wall of China feels less like sightseeing and more like a workout with a history lesson included. Built over centuries to protect ancient Chinese kingdoms, this UNESCO World Heritage Site stretches across mountains, deserts, and endless steps that never seem to end. The views from the wall are breathtaking, especially when the mist rolls over the hills. Every section has its own charm, from restored paths to rugged, wild stretches. Tourists quickly realize that comfortable shoes are more important than fashion here. By the time you reach the top, your legs may protest, but the sense of achievement and panoramic views make every step worth it.</p>";
+    else if(type==="petra")
+    text="<h2>Petra</h2><p>Entering Petra in Jordan feels like walking into an adventure movie scene. Carved into rose-red cliffs by the Nabataeans, this ancient city reveals itself dramatically through a narrow canyon called the Siq. The first glimpse of the Treasury leaves travelers speechless—and busy taking photos. Exploring Petra involves long walks, stone steps, and hidden tombs around every corner. The desert surroundings add to the mystery and beauty. By the end of the day, you’re dusty, tired, and completely amazed by history carved in stone.</p>";
+    else if(type==="christ")
+    text="<h2>Christ the Redeemer</h2><p>Visiting Christ the Redeemer in Rio de Janeiro feels like standing under a giant welcome hug. Located on Mount Corcovado, this iconic statue overlooks the city with stunning views of beaches, forests, and skyline. Reaching the top involves a scenic train ride and a bit of climbing, but the view makes it worth the effort. The statue symbolizes peace and faith, while tourists focus on getting the perfect wide-angle photo. Windy weather, crowded platforms, and smiling selfies are all part of the experience. You leave with amazing views and the feeling that Rio looks best from above.</p>";
+    else if(type==="colosseum")
+    text="<h2>Colosseum</h2><p>Visiting the Colosseum in Rome feels like stepping straight into ancient drama. Once the stage for gladiator battles, this massive amphitheater tells stories of power, crowds, and courage. Walking through its arches, you can almost imagine the roar of spectators. The structure may be partially ruined, but its impact is still strong. History lovers enjoy every detail, while others admire how it survived centuries. You leave with respect for Roman engineering and relief that modern sports are much safer.</p>";
+    else if(type==="chichen")
+    text="<h2>Chichén Itzá</h2><p>Chichén Itzá in Mexico is where history meets smart engineering. Built by the Maya civilization, this UNESCO World Heritage Site is famous for the pyramid of El Castillo. The structure is perfectly aligned with astronomy, proving ancient people were great planners—without calculators. Walking around the site feels like an open-air classroom under the sun. Vendors, legends, and echoes clapping tricks keep visitors entertained. You leave impressed by how science and culture blended centuries ago.</p>";
+
+
+
+    document.getElementById("modalText").innerHTML=text;
+    document.getElementById("blogModal").style.display="block";
+}
+function closeModal(){
+    document.getElementById("blogModal").style.display="none";
+}
+</script>
+
+</body>
+</html>
